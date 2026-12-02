@@ -57,22 +57,24 @@ pcall(function() if isfile and isfile(LangFile) then Lang = readfile(LangFile) e
 
 local L_UI = {
     pt = {
-        creditos = "CRÉDITOS", principal = "PRINCIPAL", esp = "ESP", teleporte = "TELEPORTE", config = "CONFIG",
+        creditos = "CREDITOS", principal = "PRINCIPAL", esp = "ESP", teleporte = "TELEPORTE", config = "CONFIG",
         vel = "Velocidade", pulo = "Pulo", inf_jump = "PULO INFINITO", inf_jump_d = "Pula no ar infinitamente",
         fly = "FLY", fly_d = "Voe livremente pelo mapa",
-        fullbright = "FULLBRIGHT", fullbright_d = "Iluminação total",
+        fullbright = "FULLBRIGHT", fullbright_d = "Iluminacao total",
         esp_rato = "ESP RATO", esp_rato_d = "Marca o monstro no mapa",
         esp_player = "ESP PLAYERS", esp_player_d = "Marca outros jogadores",
         esp_rayx = "RAY-X", esp_rayx_d = "Paredes semi-transparentes",
-        mapa = "MAPA", tempo = "TEMPO DE CRIAÇÃO", desc = "Esse Script foi desenvolvido em 7 ou 8 meses de muito trabalho e dedicação.", online = "Jogadores online",
-        idioma = "IDIOMA DO SCRIPT", ativar_tp = "ATIVAR BOTÕES TP",
-        config_titulo = "⚙️ CONFIGURAÇÕES", config_idioma = "🌐 IDIOMA DO SCRIPT", config_idioma_desc = "Escolha o idioma da interface",
-        config_info = "ℹ️ INFORMAÇÕES", config_executor = "Executor", config_jogador = "Jogador",
-        tp_desc = "Ative a alavanca para mostrar os botões de teleporte.",
-        btn_salvar = "Salvar Posição", btn_tp = "Teleportar",
-        criador = "criador: YGOR", ajudante = "ajudante: Vinícius",
-        fechar_titulo = "FECHAR O K R L L X?", sim = "SIM", nao = "NÃO",
-        loading = "Carregando..."
+        mapa = "MAPA", tempo = "TEMPO DE CRIACAO", desc = "Esse Script foi desenvolvido em 7 ou 8 meses de muito trabalho e dedicacao.", online = "Jogadores online",
+        idioma = "IDIOMA DO SCRIPT", ativar_tp = "ATIVAR BOTOES TP",
+        config_titulo = "CONFIGURACOES", config_idioma = "IDIOMA DO SCRIPT", config_idioma_desc = "Escolha o idioma da interface",
+        config_info = "INFORMACOES", config_executor = "Executor", config_jogador = "Jogador",
+        tp_desc = "Ative a alavanca para mostrar os botoes de teleporte.",
+        btn_salvar = "Salvar Posicao", btn_tp = "Teleportar",
+        criador = "criador: YGOR", ajudante = "ajudante: Vinicius",
+        fechar_titulo = "FECHAR O K R L L X?", sim = "SIM", nao = "NAO",
+        loading = "Carregando...", on = "ON", off = "OFF",
+        tp_salvo = "Posicao salva!", tp_tp = "Teleportado!", tp_erro = "Salve uma posicao primeiro",
+        tp_salvo_f5 = "Posicao salva (F5)", tp_tp_f6 = "Teleportado (F6)"
     },
     en = {
         creditos = "CREDITS", principal = "MAIN", esp = "ESP", teleporte = "TELEPORT", config = "CONFIG",
@@ -84,13 +86,15 @@ local L_UI = {
         esp_rayx = "RAY-X", esp_rayx_d = "Semi-transparent walls",
         mapa = "MAP", tempo = "CREATION TIME", desc = "This Script was developed over 7 or 8 months of hard work and dedication.", online = "Players online",
         idioma = "SCRIPT LANGUAGE", ativar_tp = "ENABLE TP BUTTONS",
-        config_titulo = "⚙️ SETTINGS", config_idioma = "🌐 SCRIPT LANGUAGE", config_idioma_desc = "Choose the interface language",
-        config_info = "ℹ️ INFORMATION", config_executor = "Executor", config_jogador = "Player",
+        config_titulo = "SETTINGS", config_idioma = "SCRIPT LANGUAGE", config_idioma_desc = "Choose the interface language",
+        config_info = "INFORMATION", config_executor = "Executor", config_jogador = "Player",
         tp_desc = "Enable the toggle to show teleport buttons.",
         btn_salvar = "Save Position", btn_tp = "Teleport",
-        criador = "creator: YGOR", ajudante = "helper: Vinícius",
+        criador = "creator: YGOR", ajudante = "helper: Vinicius",
         fechar_titulo = "CLOSE K R L L X?", sim = "YES", nao = "NO",
-        loading = "Loading..."
+        loading = "Loading...", on = "ON", off = "OFF",
+        tp_salvo = "Position saved!", tp_tp = "Teleported!", tp_erro = "Save a position first",
+        tp_salvo_f5 = "Position saved (F5)", tp_tp_f6 = "Teleported (F6)"
     }
 }
 
@@ -128,7 +132,7 @@ Conectar(R.RenderStepped, function()
     end
 end)
 
--- MENU BAR
+-- MENU BAR (COM BRILHO ANIMADO E ICONE CORRETO)
 local mb=C("Frame",{Size=UDim2.fromOffset(350,20),Position=savedMbPos,BackgroundColor3=DB,BackgroundTransparency=0.4,Visible=false,ZIndex=999,ClipsDescendants=true},sg)
 C("UICorner",{CornerRadius=UDim.new(0,10)},mb)
 local shine = C("Frame", {Size=UDim2.new(0, 50, 1, 0), Position=UDim2.new(-1, 0, 0, 0), BackgroundColor3=Color3.fromRGB(200, 230, 255), BackgroundTransparency=0.5, ZIndex=998}, mb)
@@ -150,7 +154,7 @@ local tb=C("Frame",{Size=UDim2.new(1,0,0,50),BackgroundTransparency=1,ZIndex=11}
 pcall(function() C("ImageLabel",{Size=UDim2.fromOffset(35,35),Position=UDim2.fromOffset(8,7),BackgroundTransparency=1,Image=POKE_ID,ScaleType=Enum.ScaleType.Fit,ZIndex=12},tb) end)
 C("TextLabel",{Size=UDim2.fromOffset(150,20),Position=UDim2.fromOffset(50,15),BackgroundTransparency=1,Text="K R L L X",TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=18,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12},tb)
 C("TextLabel",{Size=UDim2.fromOffset(150,15),Position=UDim2.fromOffset(8,33),BackgroundTransparency=1,Text="MAPA: "..mapName,TextColor3=W,Font=Enum.Font.GothamBold,TextSize=10,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=12},tb)
-local mBtn=C("TextButton",{Size=UDim2.fromOffset(35,35),Position=UDim2.new(1,-75,0,7.5),BackgroundTransparency=1,Text="−",TextColor3=W,Font=Enum.Font.GothamBold,TextSize=24,ZIndex=12},tb)
+local mBtn=C("TextButton",{Size=UDim2.fromOffset(35,35),Position=UDim2.new(1,-75,0,7.5),BackgroundTransparency=1,Text="-",TextColor3=W,Font=Enum.Font.GothamBold,TextSize=24,ZIndex=12},tb)
 local cBtn=C("TextButton",{Size=UDim2.fromOffset(35,35),Position=UDim2.new(1,-40,0,7.5),BackgroundTransparency=1,Text="X",TextColor3=TC,Font=Enum.Font.GothamBold,TextSize=22,ZIndex=12},tb)
 
 local sb=C("Frame",{Size=UDim2.new(0,130,1,-75),Position=UDim2.fromOffset(15,60),BackgroundColor3=DB,BackgroundTransparency=0.5,ZIndex=11},mf)
@@ -219,7 +223,7 @@ local function Csl(p,tKey,y,mn,mx,df,cb)
     Conectar(b.InputBegan, function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then aS={b=b,f=fl,l=l,m=mn,x=mx,t=getT(tKey),c=cb,key=tKey}; local sx=math.clamp((i.Position.X-b.AbsolutePosition.X)/b.AbsoluteSize.X,0,1);fl.Size=UDim2.new(sx,0,1,0);local v=math.floor(mn+(mx-mn)*sx);l.Text=getT(tKey)..": "..v;cb(v) end end)
 end
 
--- ABA CRÉDITOS
+-- ABA CREDITOS
 local p0 = C("ScrollingFrame",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=12,ScrollBarThickness=4,ScrollBarImageColor3=TC,CanvasSize=UDim2.new(0, 0, 0, 430)},pages[1])
 local avBox=C("Frame",{Size=UDim2.fromOffset(80,80),Position=UDim2.fromOffset(15,15),BackgroundColor3=W,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},avBox); C("ImageLabel",{Size=UDim2.new(1,-4,1,-4),Position=UDim2.fromOffset(2,2),BackgroundTransparency=1,Image=AI,ZIndex=14},avBox)
 local crdBox=C("Frame",{Size=UDim2.new(1,-115,0,80),Position=UDim2.fromOffset(105,15),BackgroundColor3=Color3.fromRGB(50,50,50),BackgroundTransparency=0.2,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},crdBox)
@@ -245,7 +249,7 @@ local tmpBox=C("Frame",{Size=UDim2.new(1,-115,0,100),Position=UDim2.fromOffset(1
 local tmpTitle = C("TextLabel",{Size=UDim2.new(1,0,0,20),Position=UDim2.fromOffset(0,15),BackgroundTransparency=1,Text=getT("tempo"),TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=12,ZIndex=14},tmpBox); table.insert(uiTexts, {obj = tmpTitle, key = "tempo", type = "Text"})
 local tmpDesc = C("TextLabel",{Size=UDim2.new(1,-10,0,40),Position=UDim2.fromOffset(5,40),BackgroundTransparency=1,Text=getT("desc"),TextColor3=W,Font=Enum.Font.GothamBold,TextSize=10,TextWrapped=true,ZIndex=14},tmpBox); table.insert(uiTexts, {obj = tmpDesc, key = "desc", type = "Text"})
 -- K R L L X - V18.0 (PARTE 3/5)
--- ABA PRINCIPAL (COM FLY, SEM NOCLIP)
+-- ABA PRINCIPAL
 local p1 = pages[2]
 local sc1=C("ScrollingFrame",{Size=UDim2.new(1,-10,1,-10),Position=UDim2.fromOffset(5,5),BackgroundTransparency=1,ScrollBarThickness=4,ScrollBarImageColor3=TC,CanvasSize=UDim2.fromOffset(0,300)},p1)
 
@@ -460,9 +464,12 @@ end)
 local p3 = pages[4]
 local savedPos = nil
 local tpButtonsFrame = nil
+local tpStatus = nil
 
 local tpDesc = C("TextLabel",{Size=UDim2.new(1,-20,0,30),Position=UDim2.fromOffset(10,10),BackgroundTransparency=1,Text=getT("tp_desc"),TextColor3=Color3.fromRGB(180,180,180),Font=Enum.Font.GothamMedium,TextSize=10,TextWrapped=true,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12},p3)
 table.insert(uiTexts, {obj = tpDesc, key = "tp_desc", type = "Text"})
+
+tpStatus = C("TextLabel",{Size=UDim2.new(1,-20,0,20),Position=UDim2.fromOffset(10,45),BackgroundTransparency=1,Text=getT("tp_erro"),TextColor3=Color3.fromRGB(150,150,150),Font=Enum.Font.GothamBold,TextSize=10,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=12},p3)
 
 local function criarBotoesTP()
     if tpButtonsFrame then return end
@@ -483,17 +490,25 @@ local function criarBotoesTP()
     local btnTP = C("TextButton",{Size=UDim2.new(1,-4,0,40),Position=UDim2.fromOffset(2,43),BackgroundColor3=Color3.fromRGB(200,200,200),Text=getT("btn_tp"),TextColor3=Color3.fromRGB(30,30,30),Font=Enum.Font.GothamBold,TextSize=13,ZIndex=9999},tpButtonsFrame)
     Conectar(btnSalvar.MouseButton1Click, function()
         local char = lp.Character
-        if char and char:FindFirstChild("HumanoidRootPart") then savedPos = char.HumanoidRootPart.CFrame end
+        if char and char:FindFirstChild("HumanoidRootPart") then 
+            savedPos = char.HumanoidRootPart.CFrame
+            if tpStatus then tpStatus.Text = getT("tp_salvo"); tpStatus.TextColor3 = Color3.fromRGB(100,255,100) end
+        end
     end)
     Conectar(btnTP.MouseButton1Click, function()
         if savedPos then
             local char = lp.Character
-            if char and char:FindFirstChild("HumanoidRootPart") then char.HumanoidRootPart.CFrame = savedPos end
+            if char and char:FindFirstChild("HumanoidRootPart") then 
+                char.HumanoidRootPart.CFrame = savedPos
+                if tpStatus then tpStatus.Text = getT("tp_tp"); tpStatus.TextColor3 = TC end
+            end
+        else
+            if tpStatus then tpStatus.Text = getT("tp_erro"); tpStatus.TextColor3 = Color3.fromRGB(255,100,100) end
         end
     end)
 end
 
-Ctg(p3, "ativar_tp", "", 50, function(v)
+Ctg(p3, "ativar_tp", "", 80, function(v)
     if v then
         criarBotoesTP()
         if tpButtonsFrame then tpButtonsFrame.Visible = true end
@@ -506,11 +521,17 @@ Conectar(U.InputBegan, function(input)
     if not rodando then return end
     if input.KeyCode == Enum.KeyCode.F5 then
         local char = lp.Character
-        if char and char:FindFirstChild("HumanoidRootPart") then savedPos = char.HumanoidRootPart.CFrame end
+        if char and char:FindFirstChild("HumanoidRootPart") then 
+            savedPos = char.HumanoidRootPart.CFrame
+            if tpStatus then tpStatus.Text = getT("tp_salvo_f5"); tpStatus.TextColor3 = Color3.fromRGB(100,255,100) end
+        end
     elseif input.KeyCode == Enum.KeyCode.F6 then
         if savedPos then
             local char = lp.Character
-            if char and char:FindFirstChild("HumanoidRootPart") then char.HumanoidRootPart.CFrame = savedPos end
+            if char and char:FindFirstChild("HumanoidRootPart") then 
+                char.HumanoidRootPart.CFrame = savedPos
+                if tpStatus then tpStatus.Text = getT("tp_tp_f6"); tpStatus.TextColor3 = TC end
+            end
         end
     end
 end)
@@ -527,8 +548,8 @@ C("UIStroke",{Color=TC,Thickness=1,Transparency=0.6},langBox)
 local langTitle = C("TextLabel",{Size=UDim2.new(1,-10,0,20),Position=UDim2.fromOffset(5,8),BackgroundTransparency=1,Text=getT("config_idioma"),TextColor3=W,Font=Enum.Font.GothamBold,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=13},langBox); table.insert(uiTexts, {obj = langTitle, key = "config_idioma", type = "Text"})
 local langDesc = C("TextLabel",{Size=UDim2.new(1,-10,0,15),Position=UDim2.fromOffset(5,30),BackgroundTransparency=1,Text=getT("config_idioma_desc"),TextColor3=Color3.fromRGB(150,150,150),Font=Enum.Font.GothamMedium,TextSize=10,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=13},langBox); table.insert(uiTexts, {obj = langDesc, key = "config_idioma_desc", type = "Text"})
 
-local langBtnPT = C("TextButton",{Size=UDim2.new(0.5,-5,0,30),Position=UDim2.fromOffset(5,52),BackgroundColor3=(Lang=="pt" and TC or Color3.fromRGB(60,60,60)),Text="🇧🇷 PT",TextColor3=(Lang=="pt" and DB or W),Font=Enum.Font.GothamBold,TextSize=12,ZIndex=13},langBox); C("UICorner",{CornerRadius=UDim.new(0,6)},langBtnPT)
-local langBtnEN = C("TextButton",{Size=UDim2.new(0.5,-5,0,30),Position=UDim2.fromOffset(5+((325-10)/2)+5,52),BackgroundColor3=(Lang=="en" and TC or Color3.fromRGB(60,60,60)),Text="🇺🇸 EN",TextColor3=(Lang=="en" and DB or W),Font=Enum.Font.GothamBold,TextSize=12,ZIndex=13},langBox); C("UICorner",{CornerRadius=UDim.new(0,6)},langBtnEN)
+local langBtnPT = C("TextButton",{Size=UDim2.new(0.5,-5,0,30),Position=UDim2.fromOffset(5,52),BackgroundColor3=(Lang=="pt" and TC or Color3.fromRGB(60,60,60)),Text="PT",TextColor3=(Lang=="pt" and DB or W),Font=Enum.Font.GothamBold,TextSize=12,ZIndex=13},langBox); C("UICorner",{CornerRadius=UDim.new(0,6)},langBtnPT)
+local langBtnEN = C("TextButton",{Size=UDim2.new(0.5,-5,0,30),Position=UDim2.fromOffset(5+((325-10)/2)+5,52),BackgroundColor3=(Lang=="en" and TC or Color3.fromRGB(60,60,60)),Text="EN",TextColor3=(Lang=="en" and DB or W),Font=Enum.Font.GothamBold,TextSize=12,ZIndex=13},langBox); C("UICorner",{CornerRadius=UDim.new(0,6)},langBtnEN)
 
 local infoBox = C("Frame",{Size=UDim2.new(1,-10,0,70),Position=UDim2.fromOffset(5,160),BackgroundColor3=Color3.fromRGB(40,40,40),BackgroundTransparency=0.3,ZIndex=12},p4)
 C("UICorner",{CornerRadius=UDim.new(0,10)},infoBox)
@@ -563,7 +584,7 @@ local function atualizarIdiomaUI()
     if tpButtonsFrame then
         for _, child in ipairs(tpButtonsFrame:GetChildren()) do
             if child:IsA("TextButton") then
-                if child.Text == "Salvar Posição" or child.Text == "Save Position" then child.Text = getT("btn_salvar")
+                if child.Text == "Salvar Posicao" or child.Text == "Save Position" then child.Text = getT("btn_salvar")
                 elseif child.Text == "Teleportar" or child.Text == "Teleport" then child.Text = getT("btn_tp") end
             end
         end
@@ -572,12 +593,16 @@ end
 Conectar(langBtnPT.MouseButton1Click, function() Lang = "pt"; atualizarIdiomaUI() end)
 Conectar(langBtnEN.MouseButton1Click, function() Lang = "en"; atualizarIdiomaUI() end)
 -- K R L L X - V18.0 (PARTE 5/5)
--- LÓGICA GERAL
+-- LOGICA GERAL (COM ANIMACOES SUAVES NO MENU BAR)
 local function TUI()
     op = not op
     if op then
-        T:Create(mb, TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {BackgroundTransparency = 1}):Play()
-        task.delay(0.3, function()
+        -- ABRIR: Menu bar fade out + slide para cima
+        T:Create(mb, TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut), {
+            BackgroundTransparency = 1,
+            Position = UDim2.new(savedMbPos.X.Scale, savedMbPos.X.Offset, savedMbPos.Y.Scale - 0.08, savedMbPos.Y.Offset)
+        }):Play()
+        task.delay(0.35, function()
             if mb and mb.Parent then mb.Visible = false; mb.BackgroundTransparency = 0.4 end
         end)
         mf.Visible = true
@@ -585,13 +610,14 @@ local function TUI()
         mf.BackgroundTransparency = 0.35
         T:Create(mf, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -250, 0.5, -150)}):Play()
     else
+        -- FECHAR: Painel desce + menu bar reaparece com fade
         local cT = T:Create(mf, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {Position = UDim2.new(0.5, -250, 1.2, 0)})
         cT:Play()
         cT.Completed:Connect(function()
             if mf and mf.Parent then mf.Visible = false end
             mb.Visible = true
             mb.BackgroundTransparency = 1
-            mb.Position = UDim2.new(savedMbPos.X.Scale, savedMbPos.X.Offset, savedMbPos.Y.Scale - 0.05, savedMbPos.Y.Offset)
+            mb.Position = UDim2.new(savedMbPos.X.Scale, savedMbPos.X.Offset, savedMbPos.Y.Scale - 0.08, savedMbPos.Y.Offset)
             T:Create(mb, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
                 Position = savedMbPos,
                 BackgroundTransparency = 0.4
@@ -626,7 +652,7 @@ Conectar(U.InputChanged, function(i)
 end)
 Conectar(U.InputEnded, function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then dr=false end end)
 
--- CONFIRMAÇÃO DE FECHAMENTO
+-- CONFIRMACAO DE FECHAMENTO
 local cG2=C("Frame",{Size=UDim2.fromOffset(300,180),Position=UDim2.new(.5,-150,.5,-90),BackgroundColor3=DB,BackgroundTransparency=0.1,Visible=false,ZIndex=10000},sg); C("UICorner",{CornerRadius=UDim.new(0,16)},cG2); C("UIStroke",{Color=TC,Thickness=1.5},cG2)
 local fecharTitle = C("TextLabel",{Size=UDim2.new(1,-20,0,60),Position=UDim2.fromOffset(10,10),BackgroundTransparency=1,Text=getT("fechar_titulo"),TextColor3=W,Font=Enum.Font.GothamBlack,TextSize=15,TextWrapped=true,ZIndex=10001,TextXAlignment=Enum.TextXAlignment.Center},cG2); table.insert(uiTexts, {obj = fecharTitle, key = "fechar_titulo", type = "Text"})
 local yB=C("TextButton",{Size=UDim2.fromOffset(110,35),Position=UDim2.new(0,20,1,-50),BackgroundTransparency=1,Text=getT("sim"),TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=16,ZIndex=10001},cG2); table.insert(uiTexts, {obj = yB, key = "sim", type = "Text"})
