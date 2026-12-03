@@ -1,9 +1,10 @@
--- K R L L X - V18.0 (PARTE 1/5)
+-- K R L L X - V18.03 ULTRA (PARTE 1/5)
 local P, R, U, T = game:GetService("Players"), game:GetService("RunService"), game:GetService("UserInputService"), game:GetService("TweenService")
 local L = game:GetService("Lighting")
 local MarketplaceService = game:GetService("MarketplaceService")
 local lp = P.LocalPlayer
 local pg = lp:WaitForChild("PlayerGui")
+local Camera = workspace.CurrentCamera
 
 local Conexoes = {}
 local rodando = true
@@ -17,7 +18,7 @@ end
 local function LimparConexoes()
     rodando = false
     for _, conn in ipairs(Conexoes) do
-        if conn and typeof(conn) == "RBXScriptConnection" then conn:Disconnect() end
+        pcall(function() if conn and typeof(conn) == "RBXScriptConnection" then conn:Disconnect() end end)
     end
     Conexoes = {}
 end
@@ -61,9 +62,8 @@ local L_UI = {
         vel = "Velocidade", pulo = "Pulo", inf_jump = "PULO INFINITO", inf_jump_d = "Pula no ar infinitamente",
         fly = "FLY", fly_d = "Voe livremente pelo mapa",
         fullbright = "FULLBRIGHT", fullbright_d = "Iluminacao total",
-        esp_rato = "ESP RATO", esp_rato_d = "Marca o monstro no mapa",
-        esp_player = "ESP PLAYERS", esp_player_d = "Marca outros jogadores",
-        esp_rayx = "RAY-X", esp_rayx_d = "Paredes semi-transparentes",
+        esp_rato = "ESP RATO", esp_rato_d = "Marca o monstro (seguro)",
+        esp_player = "ESP PLAYERS", esp_player_d = "Marca jogadores (seguro)",
         mapa = "MAPA", tempo = "TEMPO DE CRIACAO", desc = "Esse Script foi desenvolvido em 7 ou 8 meses de muito trabalho e dedicacao.", online = "Jogadores online",
         idioma = "IDIOMA DO SCRIPT", ativar_tp = "ATIVAR BOTOES TP",
         config_titulo = "CONFIGURACOES", config_idioma = "IDIOMA DO SCRIPT", config_idioma_desc = "Escolha o idioma da interface",
@@ -72,7 +72,7 @@ local L_UI = {
         btn_salvar = "Salvar Posicao", btn_tp = "Teleportar",
         criador = "criador: YGOR", ajudante = "ajudante: Vinicius",
         fechar_titulo = "FECHAR O K R L L X?", sim = "SIM", nao = "NAO",
-        loading = "Carregando...", on = "ON", off = "OFF",
+        loading = "Carregando...",
         tp_salvo = "Posicao salva!", tp_tp = "Teleportado!", tp_erro = "Salve uma posicao primeiro",
         tp_salvo_f5 = "Posicao salva (F5)", tp_tp_f6 = "Teleportado (F6)"
     },
@@ -81,9 +81,8 @@ local L_UI = {
         vel = "Speed", pulo = "Jump", inf_jump = "INFINITE JUMP", inf_jump_d = "Jump infinitely in the air",
         fly = "FLY", fly_d = "Fly freely around the map",
         fullbright = "FULLBRIGHT", fullbright_d = "Full lighting",
-        esp_rato = "RAT ESP", esp_rato_d = "Highlights the monster on the map",
-        esp_player = "PLAYER ESP", esp_player_d = "Highlights other players",
-        esp_rayx = "RAY-X", esp_rayx_d = "Semi-transparent walls",
+        esp_rato = "RAT ESP", esp_rato_d = "Highlight monster (safe)",
+        esp_player = "PLAYER ESP", esp_player_d = "Highlight players (safe)",
         mapa = "MAP", tempo = "CREATION TIME", desc = "This Script was developed over 7 or 8 months of hard work and dedication.", online = "Players online",
         idioma = "SCRIPT LANGUAGE", ativar_tp = "ENABLE TP BUTTONS",
         config_titulo = "SETTINGS", config_idioma = "SCRIPT LANGUAGE", config_idioma_desc = "Choose the interface language",
@@ -92,7 +91,7 @@ local L_UI = {
         btn_salvar = "Save Position", btn_tp = "Teleport",
         criador = "creator: YGOR", ajudante = "helper: Vinicius",
         fechar_titulo = "CLOSE K R L L X?", sim = "YES", nao = "NO",
-        loading = "Loading...", on = "ON", off = "OFF",
+        loading = "Loading...",
         tp_salvo = "Position saved!", tp_tp = "Teleported!", tp_erro = "Save a position first",
         tp_salvo_f5 = "Position saved (F5)", tp_tp_f6 = "Teleported (F6)"
     }
@@ -113,7 +112,7 @@ end
 local gTop = makeFullGlow(90, 0.04); local gBot = makeFullGlow(270, 0.04)
 local lc=C("Frame",{Size=UDim2.fromOffset(300,120),Position=UDim2.new(0.5, 0, 1.5, 0),AnchorPoint=Vector2.new(0.5,0.5),BackgroundTransparency=1,ZIndex=10002},ig)
 C("TextLabel",{Size=UDim2.new(1,0,0,75),BackgroundTransparency=1,Text="KRLL X",TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=70,TextXAlignment=Enum.TextXAlignment.Center,ZIndex=10003},lc)
-C("TextLabel",{Size=UDim2.new(1,0,0,50),Position=UDim2.new(0,0,0,70),BackgroundTransparency=1,Text="V18.0",TextColor3=W,Font=Enum.Font.GothamBlack,TextSize=45,TextXAlignment=Enum.TextXAlignment.Center,ZIndex=10003},lc)
+C("TextLabel",{Size=UDim2.new(1,0,0,50),Position=UDim2.new(0,0,0,70),BackgroundTransparency=1,Text="V18.03",TextColor3=W,Font=Enum.Font.GothamBlack,TextSize=45,TextXAlignment=Enum.TextXAlignment.Center,ZIndex=10003},lc)
 
 -- FPS
 local fpsBox=C("Frame",{Size=UDim2.fromOffset(115,50),Position=UDim2.new(1,-130,0,10),BackgroundColor3=DB,BackgroundTransparency=0.3,ZIndex=10000},sg)
@@ -132,20 +131,20 @@ Conectar(R.RenderStepped, function()
     end
 end)
 
--- MENU BAR (COM BRILHO ANIMADO E ICONE CORRETO)
+-- MENU BAR
 local mb=C("Frame",{Size=UDim2.fromOffset(350,20),Position=savedMbPos,BackgroundColor3=DB,BackgroundTransparency=0.4,Visible=false,ZIndex=999,ClipsDescendants=true},sg)
 C("UICorner",{CornerRadius=UDim.new(0,10)},mb)
 local shine = C("Frame", {Size=UDim2.new(0, 50, 1, 0), Position=UDim2.new(-1, 0, 0, 0), BackgroundColor3=Color3.fromRGB(200, 230, 255), BackgroundTransparency=0.5, ZIndex=998}, mb)
 local shGrad = Instance.new("UIGradient"); shGrad.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1),NumberSequenceKeypoint.new(0.5, 0),NumberSequenceKeypoint.new(1, 1)}); shGrad.Parent = shine
 task.spawn(function() while rodando and mb.Parent do shine.Position = UDim2.new(-1, 0, 0, 0); local tw = T:Create(shine, TweenInfo.new(1.5, Enum.EasingStyle.Linear), {Position = UDim2.new(1.5, 0, 0, 0)}); tw:Play(); tw.Completed:Wait(); task.wait(2.5) end end)
-C("TextLabel",{Size=UDim2.fromOffset(50,20),Position=UDim2.fromOffset(15,0),BackgroundTransparency=1,Text="V18.0",TextColor3=W,Font=Enum.Font.GothamBlack,TextSize=11,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=1000},mb)
+C("TextLabel",{Size=UDim2.fromOffset(50,20),Position=UDim2.fromOffset(15,0),BackgroundTransparency=1,Text="V18.03",TextColor3=W,Font=Enum.Font.GothamBlack,TextSize=11,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=1000},mb)
 C("TextLabel",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,Text="K R L L X",TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=14,ZIndex=1000},mb)
 local mp=C("TextButton",{Size=UDim2.fromOffset(40,20),Position=UDim2.new(1,-45,0,0),BackgroundTransparency=1,Text="≡",TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=18,TextXAlignment=Enum.TextXAlignment.Center,TextYAlignment=Enum.TextYAlignment.Center,ZIndex=1001},mb)
 local dM,sM,oM=false,nil,nil
 Conectar(mb.InputBegan, function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then local mouse = i.Position; local mpPos = mp.AbsolutePosition; local mpSize = mp.AbsoluteSize; if mouse.X >= mpPos.X and mouse.X <= mpPos.X + mpSize.X and mouse.Y >= mpPos.Y and mouse.Y <= mpPos.Y + mpSize.Y then return end; dM=true;sM=i.Position;oM=mb.Position end end)
 Conectar(U.InputChanged, function(i) if dM and (i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch) then local delta=i.Position-sM; local cam=workspace.CurrentCamera; if not cam then return end; local vps=cam.ViewportSize; local scaleX,scaleY=oM.X.Scale,oM.Y.Scale; local absX=(vps.X*scaleX)+oM.X.Offset+delta.X; local absY=(vps.Y*scaleY)+oM.Y.Offset+delta.Y; local sizeX,sizeY=mb.AbsoluteSize.X,mb.AbsoluteSize.Y; if vps.X>sizeX then absX=math.clamp(absX,0,vps.X-sizeX) else absX=0 end; if vps.Y>sizeY then absY=math.clamp(absY,36,vps.Y-sizeY) else absY=36 end; mb.Position=UDim2.new(scaleX,absX-(vps.X*scaleX),scaleY,absY-(vps.Y*scaleY)); savedMbPos=mb.Position end end)
 Conectar(U.InputEnded, function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then dM=false end end)
--- K R L L X - V18.0 (PARTE 2/5)
+-- K R L L X - V18.03 ULTRA (PARTE 2/5)
 -- PAINEL
 local mf=C("Frame",{Size=UDim2.fromOffset(500,300),Position=UDim2.new(.5,-250,.5,-150),BackgroundColor3=DB,BackgroundTransparency=0.35,Visible=false,ZIndex=10},sg)
 C("UICorner",{CornerRadius=UDim.new(0,20)},mf)
@@ -248,7 +247,7 @@ C("TextLabel",{Size=UDim2.new(1,-8,0,20),Position=UDim2.fromOffset(4,70),Backgro
 local tmpBox=C("Frame",{Size=UDim2.new(1,-115,0,100),Position=UDim2.fromOffset(105,310),BackgroundColor3=Color3.fromRGB(50,50,50),BackgroundTransparency=0.2,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},tmpBox)
 local tmpTitle = C("TextLabel",{Size=UDim2.new(1,0,0,20),Position=UDim2.fromOffset(0,15),BackgroundTransparency=1,Text=getT("tempo"),TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=12,ZIndex=14},tmpBox); table.insert(uiTexts, {obj = tmpTitle, key = "tempo", type = "Text"})
 local tmpDesc = C("TextLabel",{Size=UDim2.new(1,-10,0,40),Position=UDim2.fromOffset(5,40),BackgroundTransparency=1,Text=getT("desc"),TextColor3=W,Font=Enum.Font.GothamBold,TextSize=10,TextWrapped=true,ZIndex=14},tmpBox); table.insert(uiTexts, {obj = tmpDesc, key = "desc", type = "Text"})
--- K R L L X - V18.0 (PARTE 3/5)
+-- K R L L X - V18.03 ULTRA (PARTE 3/5)
 -- ABA PRINCIPAL
 local p1 = pages[2]
 local sc1=C("ScrollingFrame",{Size=UDim2.new(1,-10,1,-10),Position=UDim2.fromOffset(5,5),BackgroundTransparency=1,ScrollBarThickness=4,ScrollBarImageColor3=TC,CanvasSize=UDim2.fromOffset(0,300)},p1)
@@ -309,32 +308,44 @@ Ctg(sc1, "fullbright", "fullbright_d", 220, function(v)
     else L.Brightness = 1; L.ClockTime = 14; L.Ambient = Color3.fromRGB(70,70,70); L.OutdoorAmbient = Color3.fromRGB(128,128,128) end
 end, false)
 
--- ABA ESP (COM RAY-X)
+-- ABA ESP (NO PEITO + ANTI-VAZAMENTO DE MEMÓRIA)
 local p2 = pages[3]
-local sc2=C("ScrollingFrame",{Size=UDim2.new(1,-10,1,-10),Position=UDim2.fromOffset(5,5),BackgroundTransparency=1,ScrollBarThickness=0,CanvasSize=UDim2.fromOffset(0,200)},p2)
-local espRatoEnabled, espPlayerEnabled, rayXEnabled = false, false, false
-local espObjects, espPlayersObjects = {}, {}
-local partesOriginais = {}
+local sc2=C("ScrollingFrame",{Size=UDim2.new(1,-10,1,-10),Position=UDim2.fromOffset(5,5),BackgroundTransparency=1,ScrollBarThickness=0,CanvasSize=UDim2.fromOffset(0,150)},p2)
 
-local function createESP(obj, targetPart, color, textStr)
-    if not obj or not obj.Parent or not targetPart then return nil end
-    for _, item in ipairs(espObjects) do if item.obj == obj then return nil end end
-    for _, item in ipairs(espPlayersObjects) do if item.obj == obj then return nil end end
-    local highlight = Instance.new("Highlight")
-    highlight.Adornee = obj; highlight.FillColor = color; highlight.OutlineColor = Color3.new(1,1,1); highlight.FillTransparency = 0.5; highlight.Parent = obj
-    local billboard = Instance.new("BillboardGui")
-    billboard.Adornee = targetPart; billboard.Size = UDim2.new(0, 120, 0, 40); billboard.StudsOffset = Vector3.new(0, 2, 0); billboard.AlwaysOnTop = true; billboard.Parent = targetPart
-    local textLabel = Instance.new("TextLabel")
-    textLabel.Size = UDim2.new(1, 0, 1, 0); textLabel.BackgroundTransparency = 1; textLabel.RichText = true; textLabel.Text = textStr; textLabel.TextStrokeTransparency = 0; textLabel.TextStrokeColor3 = Color3.new(0,0,0); textLabel.Font = Enum.Font.GothamBlack; textLabel.TextSize = 18; textLabel.Parent = billboard
-    return {obj = obj, highlight = highlight, billboard = billboard, text = textLabel, part = targetPart}
+local espRatoEnabled = false
+local espPlayerEnabled = false
+
+local espGui = Instance.new("ScreenGui")
+espGui.Name = "KRLLX_ESP_" .. math.random(1000, 9999)
+espGui.ResetOnSpawn = false
+espGui.IgnoreGuiInset = true
+espGui.DisplayOrder = 9997
+
+local huiEsp = nil
+pcall(function() huiEsp = gethui() end)
+if huiEsp and typeof(huiEsp) == "Instance" then
+    espGui.Parent = huiEsp
+else
+    espGui.Parent = pg
 end
 
-local function clearESP(list)
-    for _, item in ipairs(list) do 
-        if item.highlight then pcall(function() item.highlight:Destroy() end) end
-        if item.billboard then pcall(function() item.billboard:Destroy() end) end 
-    end
-    for i = #list, 1, -1 do table.remove(list, i) end
+local alvosESP = {}
+local conexoesESP = {}
+
+local function criarLabelESP(cor)
+    local label = Instance.new("TextLabel")
+    label.BackgroundTransparency = 1
+    label.TextStrokeTransparency = 0.3
+    label.TextStrokeColor3 = Color3.new(0, 0, 0)
+    label.Font = Enum.Font.GothamBold
+    label.TextSize = 14
+    label.TextColor3 = cor
+    label.Size = UDim2.fromOffset(150, 20)
+    label.AnchorPoint = Vector2.new(0.5, 0.5)
+    label.Visible = false
+    label.ZIndex = 9997
+    label.Parent = espGui
+    return label
 end
 
 local function isRato(obj)
@@ -343,123 +354,161 @@ local function isRato(obj)
     return string.find(name, "rato") or string.find(name, "mickey")
 end
 
-local function addRatoESP(obj)
-    if not espRatoEnabled then return end
-    if not isRato(obj) then return end
-    if P:GetPlayerFromCharacter(obj) then return end
-    local part = obj:FindFirstChild("HumanoidRootPart") or obj:FindFirstChild("Head") or obj.PrimaryPart
-    if part then
-        local item = createESP(obj, part, Color3.fromRGB(255,0,0), "<font color='rgb(255,0,0)'>RATO</font>\n<font color='rgb(255,255,255)'>0 STUDS</font>")
-        if item then table.insert(espObjects, item) end
-    end
+local function adicionarAlvoRato(model)
+    if alvosESP[model] then return end
+    local hrp = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("Head") or model.PrimaryPart
+    if not hrp then return end
+    alvosESP[model] = {
+        tipo = "rato",
+        hrp = hrp,
+        label = criarLabelESP(Color3.fromRGB(255, 80, 80))
+    }
 end
 
-local function addPlayerESP(player)
-    if not espPlayerEnabled then return end
+local function adicionarAlvoPlayer(player)
     if player == lp then return end
+    if alvosESP[player] then return end
     local char = player.Character
     if not char then return end
-    local part = char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Head")
-    if part then
-        local item = createESP(char, part, Color3.fromRGB(0, 170, 255), "<font color='rgb(0,170,255)'>"..player.Name.."</font>\n<font color='rgb(255,255,255)'>0 STUDS</font>")
-        if item then table.insert(espPlayersObjects, item) end
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    alvosESP[player] = {
+        tipo = "player",
+        hrp = hrp,
+        label = criarLabelESP(Color3.fromRGB(100, 200, 255))
+    }
+end
+
+local function removerAlvoESP(alvo)
+    if alvosESP[alvo] then
+        local dados = alvosESP[alvo]
+        if dados.label then
+            pcall(function() dados.label:Destroy() end)
+        end
+        if dados.tipo == "player" and conexoesESP[alvo] then
+            pcall(function() conexoesESP[alvo]:Disconnect() end)
+            conexoesESP[alvo] = nil
+        end
+        alvosESP[alvo] = nil
     end
 end
 
-local function scanWorkspaceForRatos()
-    for _, obj in ipairs(workspace:GetDescendants()) do addRatoESP(obj) end
+local function limparTodosAlvos()
+    for alvo, _ in pairs(alvosESP) do
+        removerAlvoESP(alvo)
+    end
 end
+
+local function scanRatos()
+    for _, obj in ipairs(workspace:GetDescendants()) do
+        if isRato(obj) and not P:GetPlayerFromCharacter(obj) then
+            adicionarAlvoRato(obj)
+        end
+    end
+end
+
 local function scanPlayers()
-    for _, player in ipairs(P:GetPlayers()) do addPlayerESP(player) end
+    for _, player in ipairs(P:GetPlayers()) do
+        if player ~= lp and player.Character then
+            adicionarAlvoPlayer(player)
+        end
+    end
 end
 
 workspace.DescendantAdded:Connect(function(obj)
     if not rodando then return end
-    if espRatoEnabled then addRatoESP(obj) end
+    if espRatoEnabled and isRato(obj) and not P:GetPlayerFromCharacter(obj) then
+        adicionarAlvoRato(obj)
+    end
 end)
 
 workspace.DescendantRemoving:Connect(function(obj)
-    for i = #espObjects, 1, -1 do
-        if espObjects[i].obj == obj then
-            if espObjects[i].highlight then pcall(function() espObjects[i].highlight:Destroy() end) end
-            if espObjects[i].billboard then pcall(function() espObjects[i].billboard:Destroy() end) end
-            table.remove(espObjects, i)
-        end
-    end
+    if alvosESP[obj] then removerAlvoESP(obj) end
 end)
 
 P.PlayerAdded:Connect(function(player)
     if not rodando then return end
+    local conn = player.CharacterAdded:Connect(function(char)
+        if espPlayerEnabled and player ~= lp then
+            task.wait(0.5)
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            if hrp then
+                if alvosESP[player] then
+                    alvosESP[player].hrp = hrp
+                else
+                    adicionarAlvoPlayer(player)
+                end
+            end
+        end
+    end)
+    table.insert(conexoesESP, conn)
+    
     if espPlayerEnabled then
-        player.CharacterAdded:Connect(function() addPlayerESP(player) end)
+        task.wait(0.5)
+        if player.Character then
+            adicionarAlvoPlayer(player)
+        end
     end
 end)
 
 P.PlayerRemoving:Connect(function(player)
-    for i = #espPlayersObjects, 1, -1 do
-        if espPlayersObjects[i].obj and espPlayersObjects[i].obj.Parent and espPlayersObjects[i].obj.Parent == player.Character then
-            if espPlayersObjects[i].highlight then pcall(function() espPlayersObjects[i].highlight:Destroy() end) end
-            if espPlayersObjects[i].billboard then pcall(function() espPlayersObjects[i].billboard:Destroy() end) end
-            table.remove(espPlayersObjects, i)
-        end
-    end
+    removerAlvoESP(player)
 end)
 
 Conectar(R.RenderStepped, function()
     if not rodando then return end
-    local char = lp.Character
-    local myHRP = char and char:FindFirstChild("HumanoidRootPart")
+    local myChar = lp.Character
+    local myHRP = myChar and myChar:FindFirstChild("HumanoidRootPart")
     if not myHRP then return end
-    if espRatoEnabled then 
-        for _, item in ipairs(espObjects) do 
-            if item.part and item.part.Parent and item.text then 
-                local dist = math.floor((myHRP.Position - item.part.Position).Magnitude)
-                item.text.Text = string.format("<font color='rgb(255,0,0)'>RATO</font>\n<font color='rgb(255,255,255)'>%d STUDS</font>", dist) 
-            end 
-        end 
+    
+    for alvo, dados in pairs(alvosESP) do
+        if not dados.hrp or not dados.hrp.Parent then
+            removerAlvoESP(alvo)
+        end
     end
-    if espPlayerEnabled then 
-        for _, item in ipairs(espPlayersObjects) do 
-            if item.part and item.part.Parent and item.text then 
-                local dist = math.floor((myHRP.Position - item.part.Position).Magnitude)
-                item.text.Text = string.format("<font color='rgb(0,170,255)'>%s</font>\n<font color='rgb(255,255,255)'>%d STUDS</font>", item.obj.Name, dist) 
-            end 
-        end 
+    
+    for alvo, dados in pairs(alvosESP) do
+        local mostrar = false
+        if dados.tipo == "rato" and espRatoEnabled then mostrar = true
+        elseif dados.tipo == "player" and espPlayerEnabled then mostrar = true
+        end
+        
+        if mostrar and dados.hrp and dados.hrp.Parent and dados.label then
+            local screenPos, onScreen = Camera:WorldToScreenPoint(dados.hrp.Position)
+            
+            if onScreen then
+                local distancia = math.floor((myHRP.Position - dados.hrp.Position).Magnitude)
+                local nomeAlvo = dados.tipo == "rato" and "RATO" or alvo.Name
+                dados.label.Text = nomeAlvo .. " [" .. distancia .. "m]"
+                dados.label.Position = UDim2.fromOffset(screenPos.X, screenPos.Y)
+                dados.label.Visible = true
+            else
+                dados.label.Visible = false
+            end
+        else
+            if dados.label then dados.label.Visible = false end
+        end
     end
 end)
 
-Ctg(sc2, "esp_rato", "esp_rato_d", 10, function(v) espRatoEnabled = v; if v then scanWorkspaceForRatos() else clearESP(espObjects) end end, false)
-Ctg(sc2, "esp_player", "esp_player_d", 60, function(v) espPlayerEnabled = v; if v then scanPlayers() else clearESP(espPlayersObjects) end end, false)
+Ctg(sc2, "esp_rato", "esp_rato_d", 10, function(v) 
+    espRatoEnabled = v
+    if v then scanRatos() end
+end, false)
 
-Ctg(sc2, "esp_rayx", "esp_rayx_d", 110, function(v)
-    rayXEnabled = v
-    if v then
-        for _, obj in ipairs(workspace:GetDescendants()) do
-            if obj:IsA("BasePart") and obj.Transparency < 0.9 then
-                local char = lp.Character
-                if char and obj:IsDescendantOf(char) then continue end
-                partesOriginais[obj] = obj.Transparency
-                obj.Transparency = math.max(obj.Transparency, 0.7)
-            end
-        end
-    else
-        for obj, transp in pairs(partesOriginais) do
-            if obj and obj.Parent then
-                obj.Transparency = transp
-            end
-        end
-        partesOriginais = {}
-    end
+Ctg(sc2, "esp_player", "esp_player_d", 60, function(v) 
+    espPlayerEnabled = v
+    if v then scanPlayers() end
 end, false)
 
 task.spawn(function()
     task.wait(2)
     if rodando then
-        if espRatoEnabled then scanWorkspaceForRatos() end
+        if espRatoEnabled then scanRatos() end
         if espPlayerEnabled then scanPlayers() end
     end
 end)
--- K R L L X - V18.0 (PARTE 4/5)
+-- K R L L X - V18.03 ULTRA (PARTE 4/5)
 -- ABA TELEPORTE
 local p3 = pages[4]
 local savedPos = nil
@@ -592,12 +641,11 @@ local function atualizarIdiomaUI()
 end
 Conectar(langBtnPT.MouseButton1Click, function() Lang = "pt"; atualizarIdiomaUI() end)
 Conectar(langBtnEN.MouseButton1Click, function() Lang = "en"; atualizarIdiomaUI() end)
--- K R L L X - V18.0 (PARTE 5/5)
--- LOGICA GERAL (COM ANIMACOES SUAVES NO MENU BAR)
+-- K R L L X - V18.03 ULTRA (PARTE 5/5)
+-- LOGICA GERAL
 local function TUI()
     op = not op
     if op then
-        -- ABRIR: Menu bar fade out + slide para cima
         T:Create(mb, TweenInfo.new(0.35, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut), {
             BackgroundTransparency = 1,
             Position = UDim2.new(savedMbPos.X.Scale, savedMbPos.X.Offset, savedMbPos.Y.Scale - 0.08, savedMbPos.Y.Offset)
@@ -610,7 +658,6 @@ local function TUI()
         mf.BackgroundTransparency = 0.35
         T:Create(mf, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -250, 0.5, -150)}):Play()
     else
-        -- FECHAR: Painel desce + menu bar reaparece com fade
         local cT = T:Create(mf, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {Position = UDim2.new(0.5, -250, 1.2, 0)})
         cT:Play()
         cT.Completed:Connect(function()
@@ -659,7 +706,12 @@ local yB=C("TextButton",{Size=UDim2.fromOffset(110,35),Position=UDim2.new(0,20,1
 local nB=C("TextButton",{Size=UDim2.fromOffset(110,35),Position=UDim2.new(1,-130,1,-50),BackgroundTransparency=1,Text=getT("nao"),TextColor3=W,Font=Enum.Font.GothamBlack,TextSize=16,ZIndex=10001},cG2); table.insert(uiTexts, {obj = nB, key = "nao", type = "Text"})
 Conectar(cBtn.MouseButton1Click, function() cG2.Visible=true; cG2.Position = UDim2.new(0.5, -150, 1.2, 0); T:Create(cG2, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Position=UDim2.new(0.5, -150, 0.5, -90)}):Play() end)
 Conectar(nB.MouseButton1Click, function() local cT = T:Create(cG2, TweenInfo.new(0.2), {Position=UDim2.new(0.5, -150, 1.2, 0)}); cT:Play(); cT.Completed:Connect(function() cG2.Visible=false end) end)
-Conectar(yB.MouseButton1Click, function() LimparConexoes(); sg:Destroy() end)
+Conectar(yB.MouseButton1Click, function() 
+    limparTodosAlvos()
+    if espGui then pcall(function() espGui:Destroy() end) end
+    LimparConexoes()
+    sg:Destroy() 
+end)
 
 -- SPLASH ANIMADO
 task.spawn(function()
