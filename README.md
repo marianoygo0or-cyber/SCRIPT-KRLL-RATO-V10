@@ -1,4 +1,4 @@
- -- K R L L X - V18.08 (BLOCO 1/5)
+-- K R L L X - V18.09 (BLOCO 1/4)
 local P, R, U, T = game:GetService("Players"), game:GetService("RunService"), game:GetService("UserInputService"), game:GetService("TweenService")
 local Lighting = game:GetService("Lighting")
 local MarketplaceService = game:GetService("MarketplaceService")
@@ -75,51 +75,7 @@ end
 local AI = "rbxthumb://type=Avatar&id="..lp.UserId.."&w=420&h=420"
 local POKE_ID = "rbxassetid://81020759420821"
 
-local Lang = "pt"
-local LangFile = "KRLLX_LANG.txt"
-pcall(function() if isfile and isfile(LangFile) then Lang = readfile(LangFile) end end)
-
-local L_UI = {
-    pt = {
-        creditos = "CREDITOS", principal = "PRINCIPAL", esp = "ESP", teleporte = "TELEPORTE", config = "CONFIG",
-        vel = "Velocidade", pulo = "Pulo", inf_jump = "PULO INFINITO", inf_jump_d = "Pula no ar infinitamente",
-        fly = "FLY", fly_d = "Voe livremente pelo mapa",
-        fullbright = "FULLBRIGHT", fullbright_d = "Iluminacao total",
-        esp_rato = "ESP RATO", esp_rato_d = "Marca o monstro (seguro)",
-        esp_player = "ESP PLAYERS", esp_player_d = "Marca jogadores (seguro)",
-        ativar_tp = "ATIVAR BOTOES TP", tp_desc = "Ative para mostrar botoes de teleporte (F5/F6).",
-        btn_salvar = "Salvar Posicao", btn_tp = "Teleportar",
-        tp_salvo = "Posicao salva!", tp_tp = "Teleportado!", tp_erro = "Salve uma posicao primeiro",
-        tp_salvo_f5 = "Posicao salva (F5)", tp_tp_f6 = "Teleportado (F6)",
-        config_titulo = "CONFIGURACOES", config_idioma = "IDIOMA DO SCRIPT", config_idioma_desc = "Escolha o idioma da interface",
-        config_info = "INFORMACOES", config_executor = "Executor", config_jogador = "Jogador", config_mapa = "Mapa",
-        mapa = "MAPA", tempo = "TEMPO DE CRIACAO", desc = "Esse Script foi desenvolvido em 7 ou 8 meses de muito trabalho e dedicacao.", online = "Jogadores online",
-        criador = "criador: YGOR", ajudante = "ajudante: Vinicius",
-        fechar_titulo = "FECHAR O K R L L X?", sim = "SIM", nao = "NAO",
-        loading = "Carregando..."
-    },
-    en = {
-        creditos = "CREDITS", principal = "MAIN", esp = "ESP", teleporte = "TELEPORT", config = "CONFIG",
-        vel = "Speed", pulo = "Jump", inf_jump = "INFINITE JUMP", inf_jump_d = "Jump infinitely in the air",
-        fly = "FLY", fly_d = "Fly freely around the map",
-        fullbright = "FULLBRIGHT", fullbright_d = "Full lighting",
-        esp_rato = "RAT ESP", esp_rato_d = "Highlight monster (safe)",
-        esp_player = "PLAYER ESP", esp_player_d = "Highlight players (safe)",
-        ativar_tp = "ENABLE TP BUTTONS", tp_desc = "Enable to show teleport buttons (F5/F6).",
-        btn_salvar = "Save Position", btn_tp = "Teleport",
-        tp_salvo = "Position saved!", tp_tp = "Teleported!", tp_erro = "Save a position first",
-        tp_salvo_f5 = "Position saved (F5)", tp_tp_f6 = "Teleported (F6)",
-        config_titulo = "SETTINGS", config_idioma = "SCRIPT LANGUAGE", config_idioma_desc = "Choose the interface language",
-        config_info = "INFORMATION", config_executor = "Executor", config_jogador = "Player", config_mapa = "Map",
-        mapa = "MAP", tempo = "CREATION TIME", desc = "This Script was developed over 7 or 8 months of hard work and dedication.", online = "Players online",
-        criador = "creator: YGOR", ajudante = "helper: Vinicius",
-        fechar_titulo = "CLOSE K R L L X?", sim = "YES", nao = "NO",
-        loading = "Loading..."
-    }
-}
-
 local uiTexts = {}
-local function getT(key) return L_UI[Lang][key] or key end
 
 local frames = 0
 local lastTime = os.clock()
@@ -159,7 +115,7 @@ splashShine.Color = ColorSequence.new({
 splashShine.Offset = Vector2.new(-1, 0)
 splashShine.Parent = tvTitle
 
-C("TextLabel", {Size=UDim2.new(1,0,0,60), Position=UDim2.new(0,0,0,95), BackgroundTransparency=1, Text="V18.08", TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=55, TextXAlignment=Enum.TextXAlignment.Center, ZIndex=10003}, lc)
+C("TextLabel", {Size=UDim2.new(1,0,0,60), Position=UDim2.new(0,0,0,95), BackgroundTransparency=1, Text="V18.09", TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=55, TextXAlignment=Enum.TextXAlignment.Center, ZIndex=10003}, lc)
 
 -- FPS + PLAYERS
 local fpsBox = C("Frame", {Size=UDim2.fromOffset(115,50), Position=UDim2.new(1,-130,0,10), BackgroundColor3=DB, BackgroundTransparency=0.3, ZIndex=10000}, sg)
@@ -216,7 +172,7 @@ task.spawn(function()
     end
 end)
 
-C("TextLabel", {Size=UDim2.fromOffset(50,16), Position=UDim2.fromOffset(15,0), BackgroundTransparency=1, Text="V18.08", TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=10, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=1000}, mb)
+C("TextLabel", {Size=UDim2.fromOffset(50,16), Position=UDim2.fromOffset(15,0), BackgroundTransparency=1, Text="V18.09", TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=10, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=1000}, mb)
 C("TextLabel", {Size=UDim2.fromScale(1,1), BackgroundTransparency=1, Text="K R L L X", TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=12, ZIndex=1000}, mb)
 local mp = C("TextButton", {Size=UDim2.fromOffset(40,16), Position=UDim2.new(1,-45,0,0), BackgroundTransparency=1, Text="≡", TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=16, TextXAlignment=Enum.TextXAlignment.Center, TextYAlignment=Enum.TextYAlignment.Center, ZIndex=1001}, mb)
 
@@ -244,7 +200,7 @@ end)
 Conectar(U.InputEnded, function(i)
     if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then dM = false end
 end)
--- K R L L X - V18.08 (BLOCO 2/5)
+-- K R L L X - V18.09 (BLOCO 2/4)
 -- PAINEL PRINCIPAL
 local mf = C("Frame", {Size=UDim2.fromOffset(520,310), Position=UDim2.new(.5,-260,.5,-155), BackgroundColor3=PANEL_GRAY, BackgroundTransparency=0.25, Visible=false, ClipsDescendants=true, ZIndex=10}, sg)
 C("UICorner", {CornerRadius=UDim.new(0,20)}, mf)
@@ -253,7 +209,6 @@ C("UICorner", {CornerRadius=UDim.new(0,20)}, mf)
 local tb = C("Frame", {Size=UDim2.new(1,0,0,60), BackgroundTransparency=1, ZIndex=11}, mf)
 C("Frame", {Size=UDim2.fromOffset(180, 2), Position=UDim2.new(0.5, 10, 0, 6), AnchorPoint=Vector2.new(0.5,0), BackgroundColor3=W, BorderSizePixel=0, ZIndex=13}, tb)
 
--- Pokémon flutuando suavemente
 local panelPoke = nil
 pcall(function()
     panelPoke = C("ImageLabel", {Size=UDim2.fromOffset(42,42), Position=UDim2.fromOffset(15,9), BackgroundTransparency=1, Image=POKE_ID, ScaleType=Enum.ScaleType.Fit, ZIndex=12}, tb)
@@ -272,7 +227,6 @@ if panelPoke then
     end)
 end
 
--- Título com brilho animado
 local panelTitle = C("TextLabel", {Size=UDim2.fromOffset(200,25), Position=UDim2.fromOffset(68,16), BackgroundTransparency=1, Text="K R L L X", TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=20, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, tb)
 local titleGrad = Instance.new("UIGradient")
 titleGrad.Color = ColorSequence.new({
@@ -297,37 +251,34 @@ C("TextLabel", {Size=UDim2.fromOffset(200,14), Position=UDim2.fromOffset(68,38),
 local mBtn = C("TextButton", {Size=UDim2.fromOffset(40,40), Position=UDim2.new(1,-85,0,10), BackgroundTransparency=1, Text="-", TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=30, ZIndex=12}, tb)
 local cBtn = C("TextButton", {Size=UDim2.fromOffset(40,40), Position=UDim2.new(1,-40,0,10), BackgroundTransparency=1, Text="X", TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=26, ZIndex=12}, tb)
 
--- MENU LATERAL
+-- MENU LATERAL (4 ABAS)
 local sb = C("Frame", {Size=UDim2.new(0,135,1,-80), Position=UDim2.fromOffset(15,68), BackgroundColor3=Color3.fromRGB(24,24,28), BackgroundTransparency=0.35, ZIndex=11}, mf)
 C("UICorner", {CornerRadius=UDim.new(0,16)}, sb)
 
--- DIVISOR CENTRAL
 local divHolder = C("Frame", {Size=UDim2.new(0, 6, 1, -80), Position=UDim2.fromOffset(151, 68), BackgroundTransparency=1, ZIndex=12}, mf)
 C("Frame", {Size=UDim2.new(0, 4, 1, 0), Position=UDim2.new(0, 1, 0, 0), BackgroundColor3=Color3.new(0,0,0), BorderSizePixel=0, ZIndex=12}, divHolder)
 C("Frame", {Size=UDim2.new(0, 2, 1, 0), Position=UDim2.new(0, 2, 0, 0), BackgroundColor3=W, BorderSizePixel=0, ZIndex=13}, divHolder)
 
--- ÁREA DE CONTEÚDO
 local ca = C("Frame", {Size=UDim2.new(1,-173,1,-80), Position=UDim2.fromOffset(158,68), BackgroundColor3=Color3.fromRGB(15,15,18), BackgroundTransparency=0.45, ClipsDescendants=true, ZIndex=11}, mf)
 C("UICorner", {CornerRadius=UDim.new(0,16)}, ca)
 
--- ABAS + ÍCONES + INDICADOR
+-- 4 ABAS (sem Config)
 local tabs = {}
 local tabIconObjs = {}
 local tabIcons = {
     creditos = "rbxassetid://108257502910949",
     principal = "rbxassetid://73672364355291",
     esp = "rbxassetid://109715023501388",
-    teleporte = "rbxassetid://112583377525392",
-    config = "rbxassetid://109756843849644"
+    teleporte = "rbxassetid://112583377525392"
 }
-local tabNames = {"creditos", "principal", "esp", "teleporte", "config"}
+local tabNames = {"creditos", "principal", "esp", "teleporte"}
 
 local tabIndicator = C("Frame", {Size=UDim2.new(0, 3, 0, 24), Position=UDim2.new(1, -6, 0, 14), BackgroundColor3=W, BorderSizePixel=0, ZIndex=15}, sb)
 C("UICorner", {CornerRadius=UDim.new(0, 3)}, tabIndicator)
 
 for i, key in ipairs(tabNames) do
     local isActive = (i == 1)
-    local btn = C("TextButton", {Size=UDim2.new(1,-20,0,32), Position=UDim2.fromOffset(10, 10 + (i-1)*38), BackgroundColor3=isActive and TC or TAB_OFF, Text="         "..getT(key), TextColor3=isActive and DB or W, Font=Enum.Font.GothamBlack, TextSize=12, ZIndex=13, TextXAlignment=Enum.TextXAlignment.Left}, sb)
+    local btn = C("TextButton", {Size=UDim2.new(1,-20,0,32), Position=UDim2.fromOffset(10, 10 + (i-1)*38), BackgroundColor3=isActive and TC or TAB_OFF, Text="         "..key, TextColor3=isActive and DB or W, Font=Enum.Font.GothamBlack, TextSize=12, ZIndex=13, TextXAlignment=Enum.TextXAlignment.Left}, sb)
     C("UICorner", {CornerRadius=UDim.new(0,8)}, btn)
 
     if tabIcons[key] then
@@ -338,11 +289,10 @@ for i, key in ipairs(tabNames) do
     end
 
     tabs[i] = btn
-    table.insert(uiTexts, {obj = btn, key = key, type = "Text"})
 end
 
 local pages = {}
-for i = 1, 5 do
+for i = 1, 4 do
     pages[i] = C("Frame", {Size=UDim2.new(1,0,1,0), BackgroundTransparency=1, Visible=(i==1), ZIndex=12}, ca)
 end
 
@@ -373,7 +323,7 @@ end
 for i, btn in ipairs(tabs) do
     Conectar(btn.MouseButton1Click, function() ChangeTab(i) end)
 end
--- K R L L X - V18.08 (BLOCO 3/5)
+
 -- HELPERS
 local aS = nil
 Conectar(U.InputChanged, function(i)
@@ -391,10 +341,8 @@ end)
 
 local function Ctg(p, tKey, dKey, y, cb, defOn)
     local f = C("Frame", {Size=UDim2.new(1,-10,0,45), Position=UDim2.fromOffset(5,y), BackgroundTransparency=1, ZIndex=12}, p)
-    local tObj = C("TextLabel", {Size=UDim2.new(1,-50,0,18), Position=UDim2.fromOffset(0,2), BackgroundTransparency=1, Text=getT(tKey), TextColor3=W, Font=Enum.Font.GothamBold, TextSize=12, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, f)
-    local dObj = C("TextLabel", {Size=UDim2.new(1,-50,0,14), Position=UDim2.fromOffset(0,20), BackgroundTransparency=1, Text=getT(dKey), TextColor3=Color3.fromRGB(150,150,150), Font=Enum.Font.GothamMedium, TextSize=9, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, f)
-    table.insert(uiTexts, {obj = tObj, key = tKey, type = "Text"})
-    table.insert(uiTexts, {obj = dObj, key = dKey, type = "Text"})
+    C("TextLabel", {Size=UDim2.new(1,-50,0,18), Position=UDim2.fromOffset(0,2), BackgroundTransparency=1, Text=tKey, TextColor3=W, Font=Enum.Font.GothamBold, TextSize=12, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, f)
+    C("TextLabel", {Size=UDim2.new(1,-50,0,14), Position=UDim2.fromOffset(0,20), BackgroundTransparency=1, Text=dKey, TextColor3=Color3.fromRGB(150,150,150), Font=Enum.Font.GothamMedium, TextSize=9, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, f)
     local s = C("TextButton", {Size=UDim2.fromOffset(40,20), Position=UDim2.new(1,-45,.5,-10), BackgroundColor3=Color3.fromRGB(60,60,60), Text="", ZIndex=13}, f)
     C("UICorner", {CornerRadius=UDim.new(1,0)}, s)
     local c = C("Frame", {Size=UDim2.fromOffset(16,16), Position=UDim2.new(0,2,.5,-8), BackgroundColor3=W, ZIndex=14}, s)
@@ -412,19 +360,18 @@ end
 
 local function Csl(p, tKey, y, mn, mx, df, cb)
     local f = C("Frame", {Size=UDim2.new(1,-10,0,50), Position=UDim2.fromOffset(5,y), BackgroundTransparency=1, ZIndex=12}, p)
-    local l = C("TextLabel", {Size=UDim2.new(1,0,0,15), BackgroundTransparency=1, Text=getT(tKey)..": "..df, TextColor3=W, Font=Enum.Font.GothamBold, TextSize=12, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, f)
-    table.insert(uiTexts, {obj = l, key = tKey, type = "Slider", val = df})
+    local l = C("TextLabel", {Size=UDim2.new(1,0,0,15), BackgroundTransparency=1, Text=tKey..": "..df, TextColor3=W, Font=Enum.Font.GothamBold, TextSize=12, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, f)
     local b = C("Frame", {Size=UDim2.new(1,0,0,12), Position=UDim2.fromOffset(0,25), BackgroundColor3=Color3.fromRGB(60,60,60), ZIndex=13}, f)
     C("UICorner", {CornerRadius=UDim.new(1,0)}, b)
     local fl = C("Frame", {Size=UDim2.new((df-mn)/(mx-mn),0,1,0), BackgroundColor3=TC, ZIndex=14}, b)
     C("UICorner", {CornerRadius=UDim.new(1,0)}, fl)
     Conectar(b.InputBegan, function(i)
         if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
-            aS = {b=b, f=fl, l=l, m=mn, x=mx, t=getT(tKey), c=cb, key=tKey}
+            aS = {b=b, f=fl, l=l, m=mn, x=mx, t=tKey, c=cb}
             local sx = math.clamp((i.Position.X - b.AbsolutePosition.X) / b.AbsoluteSize.X, 0, 1)
             fl.Size = UDim2.new(sx, 0, 1, 0)
             local v = math.floor(mn + (mx - mn) * sx)
-            l.Text = getT(tKey)..": "..v
+            l.Text = tKey..": "..v
             cb(v)
         end
     end)
@@ -440,12 +387,9 @@ C("ImageLabel", {Size=UDim2.new(1,-4,1,-4), Position=UDim2.fromOffset(2,2), Back
 local crdBox = C("Frame", {Size=UDim2.new(1,-120,0,85), Position=UDim2.fromOffset(110,15), BackgroundColor3=BOX_BG, BackgroundTransparency=0.2, ZIndex=13}, p0)
 C("UICorner", {CornerRadius=UDim.new(0,10)}, crdBox)
 
-local crdTitle = C("TextLabel", {Size=UDim2.new(1,0,0,20), Position=UDim2.fromOffset(0,12), BackgroundTransparency=1, Text=getT("creditos"), TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=14, ZIndex=14}, crdBox)
-table.insert(uiTexts, {obj = crdTitle, key = "creditos", type = "Text"})
-local criadorLabel = C("TextLabel", {Size=UDim2.new(1,0,0,20), Position=UDim2.fromOffset(0,36), BackgroundTransparency=1, Text=getT("criador"), TextColor3=W, Font=Enum.Font.GothamBold, TextSize=12, ZIndex=14}, crdBox)
-table.insert(uiTexts, {obj = criadorLabel, key = "criador", type = "Text"})
-local ajudanteLabel = C("TextLabel", {Size=UDim2.new(1,0,0,20), Position=UDim2.fromOffset(0,56), BackgroundTransparency=1, Text=getT("ajudante"), TextColor3=W, Font=Enum.Font.GothamBold, TextSize=12, ZIndex=14}, crdBox)
-table.insert(uiTexts, {obj = ajudanteLabel, key = "ajudante", type = "Text"})
+C("TextLabel", {Size=UDim2.new(1,0,0,20), Position=UDim2.fromOffset(0,12), BackgroundTransparency=1, Text="CREDITOS", TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=14, ZIndex=14}, crdBox)
+C("TextLabel", {Size=UDim2.new(1,0,0,20), Position=UDim2.fromOffset(0,36), BackgroundTransparency=1, Text="criador: YGOR", TextColor3=W, Font=Enum.Font.GothamBold, TextSize=12, ZIndex=14}, crdBox)
+C("TextLabel", {Size=UDim2.new(1,0,0,20), Position=UDim2.fromOffset(0,56), BackgroundTransparency=1, Text="ajudante: Vinicius", TextColor3=W, Font=Enum.Font.GothamBold, TextSize=12, ZIndex=14}, crdBox)
 
 C("Frame", {Size=UDim2.new(1,-30,0,2), Position=UDim2.new(0.5,0,1,-10), AnchorPoint=Vector2.new(0.5,0), BackgroundColor3=W, BorderSizePixel=0, ZIndex=15}, crdBox)
 
@@ -455,8 +399,7 @@ C("UICorner", {CornerRadius=UDim.new(0,10)}, mapContainer)
 local mapPhotoBox = C("Frame", {Size=UDim2.new(1,-20,0,145), Position=UDim2.fromOffset(10,10), BackgroundTransparency=1, ClipsDescendants=true, ZIndex=14}, mapContainer)
 C("UICorner", {CornerRadius=UDim.new(0,8)}, mapPhotoBox)
 
-local loadingTxt = C("TextLabel", {Size=UDim2.new(1,0,1,0), BackgroundTransparency=1, Text=getT("loading"), TextColor3=Color3.fromRGB(150,150,150), Font=Enum.Font.GothamBold, TextSize=12, ZIndex=14}, mapPhotoBox)
-table.insert(uiTexts, {obj = loadingTxt, key = "loading", type = "Text"})
+local loadingTxt = C("TextLabel", {Size=UDim2.new(1,0,1,0), BackgroundTransparency=1, Text="Carregando...", TextColor3=Color3.fromRGB(150,150,150), Font=Enum.Font.GothamBold, TextSize=12, ZIndex=14}, mapPhotoBox)
 
 local mapImg = C("ImageLabel", {Size=UDim2.new(1,0,1,0), BackgroundTransparency=1, ScaleType=Enum.ScaleType.Crop, ZIndex=15}, mapPhotoBox)
 
@@ -475,16 +418,13 @@ end)
 
 C("TextLabel", {Size=UDim2.new(1,-20,0,22), Position=UDim2.fromOffset(10,155), BackgroundTransparency=1, Text=mapName, TextColor3=W, Font=Enum.Font.GothamBold, TextSize=13, TextXAlignment=Enum.TextXAlignment.Left, TextTruncate=Enum.TextTruncate.AtEnd, ZIndex=14}, mapContainer)
 
-local jogadoresLabel = C("TextLabel", {Size=UDim2.new(1,-20,0,18), Position=UDim2.fromOffset(10,175), BackgroundTransparency=1, Text=#P:GetPlayers().." "..getT("online"), TextColor3=TC, Font=Enum.Font.GothamMedium, TextSize=11, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=14}, mapContainer)
-table.insert(uiTexts, {obj = jogadoresLabel, key = "online", type = "Players"})
+C("TextLabel", {Size=UDim2.new(1,-20,0,18), Position=UDim2.fromOffset(10,175), BackgroundTransparency=1, Text=#P:GetPlayers().." Jogadores online", TextColor3=TC, Font=Enum.Font.GothamMedium, TextSize=11, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=14}, mapContainer)
 
 local tmpBox = C("Frame", {Size=UDim2.new(1,-30,0,70), Position=UDim2.fromOffset(15,305), BackgroundColor3=BOX_BG, BackgroundTransparency=0.2, ZIndex=13}, p0)
 C("UICorner", {CornerRadius=UDim.new(0,10)}, tmpBox)
-local tmpTitle = C("TextLabel", {Size=UDim2.new(1,0,0,18), Position=UDim2.fromOffset(0,6), BackgroundTransparency=1, Text=getT("tempo"), TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=11, ZIndex=14}, tmpBox)
-table.insert(uiTexts, {obj = tmpTitle, key = "tempo", type = "Text"})
-local tmpDesc = C("TextLabel", {Size=UDim2.new(1,-16,0,38), Position=UDim2.fromOffset(8,24), BackgroundTransparency=1, Text=getT("desc"), TextColor3=W, Font=Enum.Font.GothamBold, TextSize=9, TextWrapped=true, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=14}, tmpBox)
-table.insert(uiTexts, {obj = tmpDesc, key = "desc", type = "Text"})
-
+C("TextLabel", {Size=UDim2.new(1,0,0,18), Position=UDim2.fromOffset(0,6), BackgroundTransparency=1, Text="TEMPO DE CRIACAO", TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=11, ZIndex=14}, tmpBox)
+C("TextLabel", {Size=UDim2.new(1,-16,0,38), Position=UDim2.fromOffset(8,24), BackgroundTransparency=1, Text="Esse Script foi desenvolvido em 7 ou 8 meses de muito trabalho e dedicacao.", TextColor3=W, Font=Enum.Font.GothamBold, TextSize=9, TextWrapped=true, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=14}, tmpBox)
+-- K R L L X - V18.09 (BLOCO 3/4)
 -- ABA 2: PRINCIPAL
 local p1 = pages[2]
 local sc1 = C("ScrollingFrame", {Size=UDim2.new(1,-10,1,-10), Position=UDim2.fromOffset(5,5), BackgroundTransparency=1, ScrollBarThickness=4, ScrollBarImageColor3=TC, CanvasSize=UDim2.fromOffset(0,300)}, p1)
@@ -509,7 +449,7 @@ local function iniciarLoopVelocidade()
     end)
 end
 
-Csl(sc1, "vel", 10, 16, 150, 16, function(v)
+Csl(sc1, "Velocidade", 10, 16, 150, 16, function(v)
     velocidadeAtual = v
     velocidadeAtiva = true
     local char = lp.Character
@@ -520,7 +460,7 @@ Csl(sc1, "vel", 10, 16, 150, 16, function(v)
     iniciarLoopVelocidade()
 end)
 
-Csl(sc1, "pulo", 65, 50, 150, 50, function(v)
+Csl(sc1, "Pulo", 65, 50, 150, 50, function(v)
     local char = lp.Character
     if char and char:FindFirstChild("Humanoid") then
         char.Humanoid.UseJumpPower = true
@@ -529,7 +469,7 @@ Csl(sc1, "pulo", 65, 50, 150, 50, function(v)
 end)
 
 local infJumpEnabled = false
-Ctg(sc1, "inf_jump", "inf_jump_d", 120, function(v) infJumpEnabled = v end, false)
+Ctg(sc1, "PULO INFINITO", "Pula no ar infinitamente", 120, function(v) infJumpEnabled = v end, false)
 Conectar(U.JumpRequest, function()
     if infJumpEnabled and rodando then
         local char = lp.Character
@@ -539,7 +479,7 @@ Conectar(U.JumpRequest, function()
     end
 end)
 
-Ctg(sc1, "fly", "fly_d", 170, function(v)
+Ctg(sc1, "FLY", "Voe livremente pelo mapa", 170, function(v)
     if v then
         pcall(function()
             loadstring(game:HttpGet("https://luau.pro/storage/FLY-GUI.lua"))()
@@ -547,7 +487,7 @@ Ctg(sc1, "fly", "fly_d", 170, function(v)
     end
 end, false)
 
-Ctg(sc1, "fullbright", "fullbright_d", 220, function(v)
+Ctg(sc1, "FULLBRIGHT", "Iluminacao total", 220, function(v)
     if v then
         Lighting.Brightness = 3; Lighting.ClockTime = 12
         Lighting.Ambient = Color3.fromRGB(255,255,255)
@@ -558,8 +498,8 @@ Ctg(sc1, "fullbright", "fullbright_d", 220, function(v)
         Lighting.OutdoorAmbient = Color3.fromRGB(128,128,128)
     end
 end, false)
--- K R L L X - V18.08 (BLOCO 4/5)
--- ABA 3: ESP
+
+-- ABA 3: ESP (ATUALIZADO PARA MAPA NOVO)
 local p2 = pages[3]
 local sc2 = C("ScrollingFrame", {Size=UDim2.new(1,-10,1,-10), Position=UDim2.fromOffset(5,5), BackgroundTransparency=1, ScrollBarThickness=0, CanvasSize=UDim2.fromOffset(0,150)}, p2)
 
@@ -592,13 +532,23 @@ local function criarLabelESP(cor)
     return label
 end
 
-local function isRato(obj)
+-- DETECÇÃO FLEXÍVEL PARA MAPA ATUALIZADO
+local function isMonstro(obj)
     if not obj:IsA("Model") then return false end
     local name = string.lower(obj.Name)
-    return string.find(name, "rato") or string.find(name, "mickey")
+    -- Detecta vários nomes possíveis do monstro no mapa atualizado
+    return string.find(name, "rato") or 
+           string.find(name, "mickey") or 
+           string.find(name, "monster") or 
+           string.find(name, "enemy") or 
+           string.find(name, "boss") or 
+           string.find(name, "chase") or 
+           string.find(name, "killer") or 
+           string.find(name, "ghost") or
+           string.find(name, "shadow")
 end
 
-local function adicionarAlvoRato(model)
+local function adicionarAlvoMonstro(model)
     if alvosESP[model] then return end
     local hrp = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("Head") or model.PrimaryPart
     if not hrp then return end
@@ -631,9 +581,9 @@ local function limparTodosAlvos()
     for alvo, _ in pairs(alvosESP) do removerAlvoESP(alvo) end
 end
 
-local function scanRatos()
+local function scanMonstros()
     for _, obj in ipairs(workspace:GetDescendants()) do
-        if isRato(obj) and not P:GetPlayerFromCharacter(obj) then adicionarAlvoRato(obj) end
+        if isMonstro(obj) and not P:GetPlayerFromCharacter(obj) then adicionarAlvoMonstro(obj) end
     end
 end
 
@@ -645,7 +595,7 @@ end
 
 workspace.DescendantAdded:Connect(function(obj)
     if not rodando then return end
-    if espRatoEnabled and isRato(obj) and not P:GetPlayerFromCharacter(obj) then adicionarAlvoRato(obj) end
+    if espRatoEnabled and isMonstro(obj) and not P:GetPlayerFromCharacter(obj) then adicionarAlvoMonstro(obj) end
 end)
 
 workspace.DescendantRemoving:Connect(function(obj)
@@ -692,7 +642,7 @@ Conectar(R.RenderStepped, function()
             local screenPos, onScreen = Camera:WorldToScreenPoint(dados.hrp.Position)
             if onScreen then
                 local distancia = math.floor((myHRP.Position - dados.hrp.Position).Magnitude)
-                local nomeAlvo = dados.tipo == "rato" and "RATO" or alvo.Name
+                local nomeAlvo = dados.tipo == "rato" and "ALVO" or alvo.Name
                 dados.label.Text = nomeAlvo .. " [" .. distancia .. "m]"
                 dados.label.Position = UDim2.fromOffset(screenPos.X, screenPos.Y)
                 dados.label.Visible = true
@@ -705,17 +655,17 @@ Conectar(R.RenderStepped, function()
     end
 end)
 
-Ctg(sc2, "esp_rato", "esp_rato_d", 10, function(v) espRatoEnabled = v; if v then scanRatos() end end, false)
-Ctg(sc2, "esp_player", "esp_player_d", 60, function(v) espPlayerEnabled = v; if v then scanPlayers() end end, false)
+Ctg(sc2, "ESP MONSTRO", "Marca o monstro (seguro)", 10, function(v) espRatoEnabled = v; if v then scanMonstros() end end, false)
+Ctg(sc2, "ESP PLAYERS", "Marca jogadores (seguro)", 60, function(v) espPlayerEnabled = v; if v then scanPlayers() end end, false)
 
 task.spawn(function()
     task.wait(2)
     if rodando then
-        if espRatoEnabled then scanRatos() end
+        if espRatoEnabled then scanMonstros() end
         if espPlayerEnabled then scanPlayers() end
     end
 end)
-
+-- K R L L X - V18.09 (BLOCO 4/4)
 -- ABA 4: TELEPORTE
 local p3 = pages[4]
 local sc3 = C("ScrollingFrame", {Size=UDim2.new(1,-10,1,-10), Position=UDim2.fromOffset(5,5), BackgroundTransparency=1, ScrollBarThickness=0, CanvasSize=UDim2.fromOffset(0,200)}, p3)
@@ -724,10 +674,9 @@ local savedPos = nil
 local tpButtonsFrame = nil
 local tpStatus = nil
 
-local tpDesc = C("TextLabel", {Size=UDim2.new(1,-20,0,30), Position=UDim2.fromOffset(10,10), BackgroundTransparency=1, Text=getT("tp_desc"), TextColor3=Color3.fromRGB(180,180,180), Font=Enum.Font.GothamMedium, TextSize=10, TextWrapped=true, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, sc3)
-table.insert(uiTexts, {obj = tpDesc, key = "tp_desc", type = "Text"})
+C("TextLabel", {Size=UDim2.new(1,-20,0,30), Position=UDim2.fromOffset(10,10), BackgroundTransparency=1, Text="Ative para mostrar botoes de teleporte (F5/F6).", TextColor3=Color3.fromRGB(180,180,180), Font=Enum.Font.GothamMedium, TextSize=10, TextWrapped=true, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, sc3)
 
-tpStatus = C("TextLabel", {Size=UDim2.new(1,-20,0,20), Position=UDim2.fromOffset(10,45), BackgroundTransparency=1, Text=getT("tp_erro"), TextColor3=Color3.fromRGB(150,150,150), Font=Enum.Font.GothamBold, TextSize=10, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, sc3)
+tpStatus = C("TextLabel", {Size=UDim2.new(1,-20,0,20), Position=UDim2.fromOffset(10,45), BackgroundTransparency=1, Text="Salve uma posicao primeiro", TextColor3=Color3.fromRGB(150,150,150), Font=Enum.Font.GothamBold, TextSize=10, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, sc3)
 
 local function criarBotoesTP()
     if tpButtonsFrame then return end
@@ -739,13 +688,13 @@ local function criarBotoesTP()
     tpGui.Parent = pg
 
     tpButtonsFrame = C("Frame", {Size=UDim2.fromOffset(180,85), Position=UDim2.fromOffset(10,70), BackgroundColor3=Color3.fromRGB(180,180,180), BackgroundTransparency=0.15, ZIndex=110}, tpGui)
-    local btnSalvar = C("TextButton", {Size=UDim2.new(1,-4,0,40), Position=UDim2.fromOffset(2,2), BackgroundColor3=Color3.fromRGB(200,200,200), Text=getT("btn_salvar"), TextColor3=Color3.fromRGB(30,30,30), Font=Enum.Font.GothamBold, TextSize=13, ZIndex=111}, tpButtonsFrame)
-    local btnTP = C("TextButton", {Size=UDim2.new(1,-4,0,40), Position=UDim2.fromOffset(2,43), BackgroundColor3=Color3.fromRGB(200,200,200), Text=getT("btn_tp"), TextColor3=Color3.fromRGB(30,30,30), Font=Enum.Font.GothamBold, TextSize=13, ZIndex=111}, tpButtonsFrame)
+    local btnSalvar = C("TextButton", {Size=UDim2.new(1,-4,0,40), Position=UDim2.fromOffset(2,2), BackgroundColor3=Color3.fromRGB(200,200,200), Text="Salvar Posicao", TextColor3=Color3.fromRGB(30,30,30), Font=Enum.Font.GothamBold, TextSize=13, ZIndex=111}, tpButtonsFrame)
+    local btnTP = C("TextButton", {Size=UDim2.new(1,-4,0,40), Position=UDim2.fromOffset(2,43), BackgroundColor3=Color3.fromRGB(200,200,200), Text="Teleportar", TextColor3=Color3.fromRGB(30,30,30), Font=Enum.Font.GothamBold, TextSize=13, ZIndex=111}, tpButtonsFrame)
     Conectar(btnSalvar.MouseButton1Click, function()
         local char = lp.Character
         if char and char:FindFirstChild("HumanoidRootPart") then
             savedPos = char.HumanoidRootPart.CFrame
-            if tpStatus then tpStatus.Text = getT("tp_salvo"); tpStatus.TextColor3 = Color3.fromRGB(100,255,100) end
+            if tpStatus then tpStatus.Text = "Posicao salva!"; tpStatus.TextColor3 = Color3.fromRGB(100,255,100) end
         end
     end)
     Conectar(btnTP.MouseButton1Click, function()
@@ -753,15 +702,15 @@ local function criarBotoesTP()
             local char = lp.Character
             if char and char:FindFirstChild("HumanoidRootPart") then
                 char.HumanoidRootPart.CFrame = savedPos
-                if tpStatus then tpStatus.Text = getT("tp_tp"); tpStatus.TextColor3 = TC end
+                if tpStatus then tpStatus.Text = "Teleportado!"; tpStatus.TextColor3 = TC end
             end
         else
-            if tpStatus then tpStatus.Text = getT("tp_erro"); tpStatus.TextColor3 = Color3.fromRGB(255,100,100) end
+            if tpStatus then tpStatus.Text = "Salve uma posicao primeiro"; tpStatus.TextColor3 = Color3.fromRGB(255,100,100) end
         end
     end)
 end
 
-Ctg(sc3, "ativar_tp", "", 80, function(v)
+Ctg(sc3, "ATIVAR BOTOES TP", "", 80, function(v)
     if v then
         criarBotoesTP()
         if tpButtonsFrame then tpButtonsFrame.Visible = true end
@@ -776,87 +725,18 @@ Conectar(U.InputBegan, function(input)
         local char = lp.Character
         if char and char:FindFirstChild("HumanoidRootPart") then
             savedPos = char.HumanoidRootPart.CFrame
-            if tpStatus then tpStatus.Text = getT("tp_salvo_f5"); tpStatus.TextColor3 = Color3.fromRGB(100,255,100) end
+            if tpStatus then tpStatus.Text = "Posicao salva (F5)"; tpStatus.TextColor3 = Color3.fromRGB(100,255,100) end
         end
     elseif input.KeyCode == Enum.KeyCode.F6 then
         if savedPos then
             local char = lp.Character
             if char and char:FindFirstChild("HumanoidRootPart") then
                 char.HumanoidRootPart.CFrame = savedPos
-                if tpStatus then tpStatus.Text = getT("tp_tp_f6"); tpStatus.TextColor3 = TC end
+                if tpStatus then tpStatus.Text = "Teleportado (F6)"; tpStatus.TextColor3 = TC end
             end
         end
     end
 end)
--- K R L L X - V18.08 (BLOCO 5/5)
--- ABA 5: CONFIG
-local p4 = pages[5]
-local sc4 = C("ScrollingFrame", {Size=UDim2.new(1,-10,1,-10), Position=UDim2.fromOffset(5,5), BackgroundTransparency=1, ScrollBarThickness=4, ScrollBarImageColor3=TC, CanvasSize=UDim2.fromOffset(0,300)}, p4)
-
-local configTitle = C("TextLabel", {Size=UDim2.new(1,-10,0,25), Position=UDim2.fromOffset(5,10), BackgroundTransparency=1, Text=getT("config_titulo"), TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=14, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=12}, sc4)
-table.insert(uiTexts, {obj = configTitle, key = "config_titulo", type = "Text"})
-C("Frame", {Size=UDim2.new(1,-10,0,2), Position=UDim2.fromOffset(5,40), BackgroundColor3=TC, BackgroundTransparency=0.5, ZIndex=12}, sc4)
-
-local langBox = C("Frame", {Size=UDim2.new(1,-10,0,90), Position=UDim2.fromOffset(5,55), BackgroundColor3=Color3.fromRGB(40,40,40), BackgroundTransparency=0.3, ZIndex=12}, sc4)
-C("UICorner", {CornerRadius=UDim.new(0,10)}, langBox)
-C("UIStroke", {Color=TC, Thickness=1, Transparency=0.6}, langBox)
-
-local langTitle = C("TextLabel", {Size=UDim2.new(1,-10,0,20), Position=UDim2.fromOffset(5,8), BackgroundTransparency=1, Text=getT("config_idioma"), TextColor3=W, Font=Enum.Font.GothamBold, TextSize=12, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=13}, langBox)
-table.insert(uiTexts, {obj = langTitle, key = "config_idioma", type = "Text"})
-local langDesc = C("TextLabel", {Size=UDim2.new(1,-10,0,15), Position=UDim2.fromOffset(5,30), BackgroundTransparency=1, Text=getT("config_idioma_desc"), TextColor3=Color3.fromRGB(150,150,150), Font=Enum.Font.GothamMedium, TextSize=10, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=13}, langBox)
-table.insert(uiTexts, {obj = langDesc, key = "config_idioma_desc", type = "Text"})
-
-local langBtnPT = C("TextButton", {Size=UDim2.new(0.5,-5,0,30), Position=UDim2.fromOffset(5,52), BackgroundColor3=(Lang=="pt" and TC or Color3.fromRGB(60,60,60)), Text="PT", TextColor3=(Lang=="pt" and DB or W), Font=Enum.Font.GothamBold, TextSize=12, ZIndex=13}, langBox)
-C("UICorner", {CornerRadius=UDim.new(0,6)}, langBtnPT)
-local langBtnEN = C("TextButton", {Size=UDim2.new(0.5,-5,0,30), Position=UDim2.fromOffset(5+((325-10)/2)+5,52), BackgroundColor3=(Lang=="en" and TC or Color3.fromRGB(60,60,60)), Text="EN", TextColor3=(Lang=="en" and DB or W), Font=Enum.Font.GothamBold, TextSize=12, ZIndex=13}, langBox)
-C("UICorner", {CornerRadius=UDim.new(0,6)}, langBtnEN)
-
-local infoBox = C("Frame", {Size=UDim2.new(1,-10,0,100), Position=UDim2.fromOffset(5,160), BackgroundColor3=Color3.fromRGB(40,40,40), BackgroundTransparency=0.3, ZIndex=12}, sc4)
-C("UICorner", {CornerRadius=UDim.new(0,10)}, infoBox)
-C("UIStroke", {Color=TC, Thickness=1, Transparency=0.6}, infoBox)
-local infoTitle = C("TextLabel", {Size=UDim2.new(1,-10,0,18), Position=UDim2.fromOffset(5,5), BackgroundTransparency=1, Text=getT("config_info"), TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=12, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=13}, infoBox)
-table.insert(uiTexts, {obj = infoTitle, key = "config_info", type = "Text"})
-local executorLabel = C("TextLabel", {Size=UDim2.new(1,-10,0,15), Position=UDim2.fromOffset(5,25), BackgroundTransparency=1, Text=getT("config_executor")..": "..exName, TextColor3=W, Font=Enum.Font.GothamMedium, TextSize=10, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=13}, infoBox)
-table.insert(uiTexts, {obj = executorLabel, key = "config_executor", type = "Text", prefix = true})
-local jogadorLabel = C("TextLabel", {Size=UDim2.new(1,-10,0,15), Position=UDim2.fromOffset(5,42), BackgroundTransparency=1, Text=getT("config_jogador")..": "..lp.Name, TextColor3=W, Font=Enum.Font.GothamMedium, TextSize=10, TextXAlignment=Enum.TextXAlignment.Left, ZIndex=13}, infoBox)
-table.insert(uiTexts, {obj = jogadorLabel, key = "config_jogador", type = "Text", prefix = true})
-local mapaLabel = C("TextLabel", {Size=UDim2.new(1,-10,0,15), Position=UDim2.fromOffset(5,59), BackgroundTransparency=1, Text=getT("config_mapa")..": "..mapName, TextColor3=W, Font=Enum.Font.GothamMedium, TextSize=10, TextXAlignment=Enum.TextXAlignment.Left, TextTruncate=Enum.TextTruncate.AtEnd, ZIndex=13}, infoBox)
-table.insert(uiTexts, {obj = mapaLabel, key = "config_mapa", type = "Text", prefix = true})
-
-local function atualizarIdiomaUI()
-    langBtnPT.BackgroundColor3 = (Lang=="pt" and TC or Color3.fromRGB(60,60,60))
-    langBtnPT.TextColor3 = (Lang=="pt" and DB or W)
-    langBtnEN.BackgroundColor3 = (Lang=="en" and TC or Color3.fromRGB(60,60,60))
-    langBtnEN.TextColor3 = (Lang=="en" and DB or W)
-    if writefile then pcall(function() writefile(LangFile, Lang) end) end
-    for _, item in ipairs(uiTexts) do
-        if item.obj and item.obj.Parent then
-            if item.type == "Text" then
-                if item.prefix then
-                    item.obj.Text = getT(item.key) .. ": " .. (item.key == "config_executor" and exName or (item.key == "config_jogador" and lp.Name) or mapName)
-                else
-                    item.obj.Text = getT(item.key)
-                end
-            elseif item.type == "Slider" then
-                item.obj.Text = getT(item.key) .. ": " .. item.val
-            elseif item.type == "Players" then
-                item.obj.Text = #P:GetPlayers() .. " " .. getT("online")
-            end
-        end
-    end
-    for i, key in ipairs(tabNames) do tabs[i].Text = "         "..getT(key) end
-    fpsLabel.Text = "FPS: "..frames.."\nPLAYERS: "..#P:GetPlayers()
-    if tpButtonsFrame then
-        for _, child in ipairs(tpButtonsFrame:GetChildren()) do
-            if child:IsA("TextButton") then
-                if child.Text == "Salvar Posicao" or child.Text == "Save Position" then child.Text = getT("btn_salvar")
-                elseif child.Text == "Teleportar" or child.Text == "Teleport" then child.Text = getT("btn_tp") end
-            end
-        end
-    end
-end
-Conectar(langBtnPT.MouseButton1Click, function() Lang = "pt"; atualizarIdiomaUI() end)
-Conectar(langBtnEN.MouseButton1Click, function() Lang = "en"; atualizarIdiomaUI() end)
 
 -- LÓGICA GERAL
 local function TUI()
@@ -923,12 +803,9 @@ local cG2 = C("Frame", {Size=UDim2.fromOffset(300,180), Position=UDim2.new(.5,-1
 C("UICorner", {CornerRadius=UDim.new(0,16)}, cG2)
 C("UIStroke", {Color=TC, Thickness=1.5}, cG2)
 
-local fecharTitle = C("TextLabel", {Size=UDim2.new(1,-20,0,60), Position=UDim2.fromOffset(10,10), BackgroundTransparency=1, Text=getT("fechar_titulo"), TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=15, TextWrapped=true, ZIndex=10001, TextXAlignment=Enum.TextXAlignment.Center}, cG2)
-table.insert(uiTexts, {obj = fecharTitle, key = "fechar_titulo", type = "Text"})
-local yB = C("TextButton", {Size=UDim2.fromOffset(110,35), Position=UDim2.new(0,20,1,-50), BackgroundTransparency=1, Text=getT("sim"), TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=16, ZIndex=10001}, cG2)
-table.insert(uiTexts, {obj = yB, key = "sim", type = "Text"})
-local nB = C("TextButton", {Size=UDim2.fromOffset(110,35), Position=UDim2.new(1,-130,1,-50), BackgroundTransparency=1, Text=getT("nao"), TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=16, ZIndex=10001}, cG2)
-table.insert(uiTexts, {obj = nB, key = "nao", type = "Text"})
+C("TextLabel", {Size=UDim2.new(1,-20,0,60), Position=UDim2.fromOffset(10,10), BackgroundTransparency=1, Text="FECHAR O K R L L X?", TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=15, TextWrapped=true, ZIndex=10001, TextXAlignment=Enum.TextXAlignment.Center}, cG2)
+local yB = C("TextButton", {Size=UDim2.fromOffset(110,35), Position=UDim2.new(0,20,1,-50), BackgroundTransparency=1, Text="SIM", TextColor3=TC, Font=Enum.Font.GothamBlack, TextSize=16, ZIndex=10001}, cG2)
+local nB = C("TextButton", {Size=UDim2.fromOffset(110,35), Position=UDim2.new(1,-130,1,-50), BackgroundTransparency=1, Text="NAO", TextColor3=W, Font=Enum.Font.GothamBlack, TextSize=16, ZIndex=10001}, cG2)
 
 Conectar(cBtn.MouseButton1Click, function()
     cG2.Visible = true
