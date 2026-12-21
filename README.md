@@ -1,4 +1,4 @@
--- K R L L X - V18.21 (BLOCO 1/10)
+-- K R L L X - V18.21.1 (BLOCO 1/11)
 local P, R, U, T = game:GetService("Players"), game:GetService("RunService"), game:GetService("UserInputService"), game:GetService("TweenService")
 local Lighting = game:GetService("Lighting")
 local MarketplaceService = game:GetService("MarketplaceService")
@@ -92,7 +92,7 @@ end
 
 local frames = 0
 local lastTime = os.clock()
-
+-- K R L L X - V18.21.1 (BLOCO 2/11)
 -- CACHE DE PROMPTS
 local cacheSearch = {}
 local cacheItens = {}
@@ -185,7 +185,7 @@ local function teleportarProximo(cache, limiteDist)
 end
 
 print("[KRLL X] Cache e funções criadas")
--- K R L L X - V18.21 (BLOCO 2/10)
+-- K R L L X - V18.21.1 (BLOCO 3/11)
 -- AVISO DE PROXIMIDADE
 local avisoProximidade = C("Frame", {Size = UDim2.new(0, 340, 0, 42), Position = UDim2.new(0.5, -170, 0, 70), BackgroundColor3 = WARNING_COLOR, BackgroundTransparency = 0.15, Visible = false, ZIndex = 9995}, sg)
 C("UICorner", {CornerRadius = UDim.new(0, 10)}, avisoProximidade)
@@ -265,7 +265,7 @@ Conectar(R.RenderStepped, function()
 end)
 
 print("[KRLL X] FPS e Splash criados")
--- K R L L X - V18.21 (BLOCO 3/10)
+-- K R L L X - V18.21.1 (BLOCO 4/11)
 -- MENU BAR
 local mb = C("Frame", {Size = UDim2.fromOffset(350, 16), Position = savedMbPos, BackgroundColor3 = DB, BackgroundTransparency = 0.4, Visible = false, ZIndex = 999, ClipsDescendants = true}, sg)
 C("UICorner", {CornerRadius = UDim.new(0, 8)}, mb)
@@ -315,6 +315,8 @@ Conectar(U.InputEnded, function(i)
     if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then dM = false end
 end)
 
+print("[KRLL X] Menu Bar criada")
+-- K R L L X - V18.21.1 (BLOCO 5/11)
 -- PAINEL PRINCIPAL
 local mf = C("Frame", {Size = UDim2.fromOffset(520, 310), Position = UDim2.new(.5, -260, .5, -155), BackgroundColor3 = PANEL_GRAY, BackgroundTransparency = 0.25, Visible = false, ClipsDescendants = true, ZIndex = 10}, sg)
 C("UICorner", {CornerRadius = UDim.new(0, 20)}, mf)
@@ -358,8 +360,8 @@ C("TextLabel", {Size = UDim2.fromOffset(250, 14), Position = UDim2.fromOffset(68
 local mBtn = C("TextButton", {Size = UDim2.fromOffset(40, 40), Position = UDim2.new(1, -85, 0, 10), BackgroundTransparency = 1, Text = "-", TextColor3 = W, Font = Enum.Font.GothamBlack, TextSize = 30, ZIndex = 12}, tb)
 local cBtn = C("TextButton", {Size = UDim2.fromOffset(40, 40), Position = UDim2.new(1, -40, 0, 10), BackgroundTransparency = 1, Text = "X", TextColor3 = W, Font = Enum.Font.GothamBlack, TextSize = 26, ZIndex = 12}, tb)
 
-print("[KRLL X] Menu Bar e Painel criados")
--- K R L L X - V18.21 (BLOCO 4/10)
+print("[KRLL X] Painel Principal criado")
+-- K R L L X - V18.21.1 (BLOCO 6/11)
 -- ABAS
 local sb = C("Frame", {Size = UDim2.new(0, 135, 1, -80), Position = UDim2.fromOffset(15, 68), BackgroundColor3 = Color3.fromRGB(24, 24, 28), BackgroundTransparency = 0.35, ZIndex = 11}, mf)
 C("UICorner", {CornerRadius = UDim.new(0, 16)}, sb)
@@ -466,6 +468,8 @@ local function Csl(p, tKey, y, mn, mx, df, cb)
     end)
 end
 
+print("[KRLL X] Abas e Helpers criados")
+-- K R L L X - V18.21.1 (BLOCO 7/11)
 -- ABA 1: CRÉDITOS
 local p0 = C("ScrollingFrame", {Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, ZIndex = 12, ScrollBarThickness = 4, ScrollBarImageColor3 = TC, CanvasSize = UDim2.new(0, 0, 0, 430)}, pages[1])
 local avBox = C("Frame", {Size = UDim2.fromOffset(85, 85), Position = UDim2.fromOffset(15, 15), BackgroundColor3 = W, ZIndex = 13}, p0)
@@ -494,8 +498,8 @@ C("UICorner", {CornerRadius = UDim.new(0, 10)}, tmpBox)
 C("TextLabel", {Size = UDim2.new(1, 0, 0, 18), Position = UDim2.fromOffset(0, 6), BackgroundTransparency = 1, Text = "TEMPO DE CRIACAO", TextColor3 = TC, Font = Enum.Font.GothamBlack, TextSize = 11, ZIndex = 14}, tmpBox)
 C("TextLabel", {Size = UDim2.new(1, -16, 0, 38), Position = UDim2.fromOffset(8, 24), BackgroundTransparency = 1, Text = "Esse Script foi desenvolvido em 7 ou 8 meses de muito trabalho e dedicacao.", TextColor3 = W, Font = Enum.Font.GothamBold, TextSize = 9, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 14}, tmpBox)
 
-print("[KRLL X] Abas e Créditos criados")
--- K R L L X - V18.21 (BLOCO 5/10)
+print("[KRLL X] Créditos criados")
+-- K R L L X - V18.21.1 (BLOCO 8/11)
 -- ABA 2: PRINCIPAL
 local p1 = pages[2]
 local sc1 = C("ScrollingFrame", {Size = UDim2.new(1, -10, 1, -10), Position = UDim2.fromOffset(5, 5), BackgroundTransparency = 1, ScrollBarThickness = 4, ScrollBarImageColor3 = TC, CanvasSize = UDim2.fromOffset(0, 350)}, p1)
@@ -620,7 +624,7 @@ Ctg(sc1, "ANTI-LAG", "Remove particulas e efeitos (restaura ao desligar)", 220, 
 end, false)
 
 print("[KRLL X] Aba Principal criada")
--- K R L L X - V18.21 (BLOCO 6/10)
+-- K R L L X - V18.21.1 (BLOCO 9/11)
 -- ABA 3: ESP
 local p2 = pages[3]
 local sc2 = C("ScrollingFrame", {Size = UDim2.new(1, -10, 1, -10), Position = UDim2.fromOffset(5, 5), BackgroundTransparency = 1, ScrollBarThickness = 0, CanvasSize = UDim2.fromOffset(0, 250)}, p2)
@@ -775,10 +779,11 @@ task.spawn(function()
 end)
 
 print("[KRLL X] ESP criado")
--- K R L L X - V18.21 (BLOCO 7/10)
+-- K R L L X - V18.21.1 (BLOCO 10/11)
 -- ABA 4: TELEPORTE (Portão só no Capítulo 2)
 local p3 = pages[4]
-local sc3 = C("ScrollingFrame", {Size = UDim2.new(1, -10, 1, -10), Position = UDim2.fromOffset(5, 5), BackgroundTransparency = 1, ScrollBarThickness = 4, ScrollBarImageColor3 = TC, CanvasSize = UDim2.fromOffset(0, 400)}, p3)
+-- ✅ CanvasSize aumentado para 550
+local sc3 = C("ScrollingFrame", {Size = UDim2.new(1, -10, 1, -10), Position = UDim2.fromOffset(5, 5), BackgroundTransparency = 1, ScrollBarThickness = 4, ScrollBarImageColor3 = TC, CanvasSize = UDim2.fromOffset(0, 550)}, p3)
 
 C("TextLabel", {Size = UDim2.new(1, -20, 0, 20), Position = UDim2.fromOffset(10, 5), BackgroundTransparency = 1, Text = "PAINÉIS FIXOS NA TELA", TextColor3 = TC, Font = Enum.Font.GothamBlack, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 12}, sc3)
 
@@ -787,16 +792,10 @@ local tpVasculharGui, tpVasculharFrame = nil, nil
 local tpItemGui, tpItemFrame = nil, nil
 local tpTradicionalGui, tpTradicionalFrame = nil, nil
 
--- ✅ DETECTA SE TEM PORTÃO (só no Capítulo 2 - Podunk)
 local temPortao = (CAPITULO_ATUAL == 2)
 print("[KRLL X] Capítulo " .. CAPITULO_ATUAL .. " - Portão disponível: " .. tostring(temPortao))
 
-local paineisAtivos = {
-    portao = false,
-    vasculhar = false,
-    itens = false,
-    tradicional = false
-}
+local paineisAtivos = {portao = false, vasculhar = false, itens = false, tradicional = false}
 
 local function criarPainelPortao()
     local gui = Instance.new("ScreenGui")
@@ -872,7 +871,7 @@ local function criarPainelItens()
 end
 
 print("[KRLL X] Funções de painéis criadas")
--- K R L L X - V18.21 (BLOCO 8/10)
+-- K R L L X - V18.21.1 (BLOCO 11/11)
 local function criarPainelTradicional()
     local gui = Instance.new("ScreenGui")
     gui.Name = "KRLLX_TRAD_" .. math.random(1000, 9999)
@@ -954,7 +953,7 @@ if temPortao then
         if v then recriarPaineisSeNecessario(); if tpPortaoFrame then tpPortaoFrame.Visible = true end
         else if tpPortaoFrame then tpPortaoFrame.Visible = false end end
     end, false)
-    yAtual = yAtual + 50
+    yAtual = yAtual + 55
 end
 
 Ctg(sc3, "TP VASCULHAR", "Painel fixo amarelo", yAtual, function(v)
@@ -962,14 +961,14 @@ Ctg(sc3, "TP VASCULHAR", "Painel fixo amarelo", yAtual, function(v)
     if v then recriarPaineisSeNecessario(); if tpVasculharFrame then tpVasculharFrame.Visible = true end
     else if tpVasculharFrame then tpVasculharFrame.Visible = false end end
 end, false)
-yAtual = yAtual + 50
+yAtual = yAtual + 55
 
 Ctg(sc3, "TP ITENS", "Painel fixo verde", yAtual, function(v)
     paineisAtivos.itens = v
     if v then recriarPaineisSeNecessario(); if tpItemFrame then tpItemFrame.Visible = true end
     else if tpItemFrame then tpItemFrame.Visible = false end end
 end, false)
-yAtual = yAtual + 50
+yAtual = yAtual + 55
 
 Ctg(sc3, "TP TRADICIONAL", "Painel fixo cinza (F5/F6)", yAtual, function(v)
     paineisAtivos.tradicional = v
@@ -977,7 +976,8 @@ Ctg(sc3, "TP TRADICIONAL", "Painel fixo cinza (F5/F6)", yAtual, function(v)
     else if tpTradicionalFrame then tpTradicionalFrame.Visible = false end end
 end, false)
 
-local btnReScan = C("TextButton", {Size = UDim2.new(1, -20, 0, 30), Position = UDim2.fromOffset(10, yAtual + 20), BackgroundColor3 = Color3.fromRGB(60, 60, 60), Text = "RE-ESCANEAR", TextColor3 = W, Font = Enum.Font.GothamBold, TextSize = 11, ZIndex = 12}, sc3)
+-- ✅ BOTÃO RE-ESCANEAR com espaçamento correto
+local btnReScan = C("TextButton", {Size = UDim2.new(1, -20, 0, 30), Position = UDim2.fromOffset(10, yAtual + 30), BackgroundColor3 = Color3.fromRGB(60, 60, 60), Text = "RE-ESCANEAR", TextColor3 = W, Font = Enum.Font.GothamBold, TextSize = 11, ZIndex = 12}, sc3)
 C("UICorner", {CornerRadius = UDim.new(0, 8)}, btnReScan)
 Conectar(btnReScan.MouseButton1Click, function()
     fazerScanCompleto()
@@ -986,7 +986,7 @@ Conectar(btnReScan.MouseButton1Click, function()
 end)
 
 print("[KRLL X] Teleporte criado (Portão: " .. tostring(temPortao) .. ")")
--- K R L L X - V18.21 (BLOCO 9/10)
+
 -- LÓGICA GERAL
 local function TUI()
     op = not op
@@ -1090,7 +1090,7 @@ Conectar(yB.MouseButton1Click, function()
 end)
 
 print("[KRLL X] Interface completa!")
--- K R L L X - V18.21 (BLOCO 10/10)
+
 -- SPLASH ANIMADO
 task.delay(25, function() pcall(function() if ig and ig.Parent then ig:Destroy() end end) end)
 
